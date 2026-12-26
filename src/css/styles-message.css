@@ -1,0 +1,211 @@
+#message-container {
+  --message-max-width: min(250px, calc(100vw - 24px));
+  z-index: 100000;
+  position: fixed;
+  top: clamp(72px, 8vh, 96px);
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: auto;
+  max-width: var(--message-max-width);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.message-body {
+  --message-accent: #4d3657;
+  --message-bg: #f6f3f9;
+  --message-border: #d8cde0;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 8px 9px 12px;
+  overflow: hidden;
+  color: #2f2738;
+  background-color: var(--message-bg);
+  border: 1px solid var(--message-border);
+  border-radius: 8px;
+  box-shadow:
+    0 6px 20px rgba(31, 41, 55, 0.14),
+    0 1px 3px rgba(31, 41, 55, 0.08);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+  pointer-events: auto;
+}
+
+.message-success {
+  --message-accent: #2e7d55;
+  --message-bg: #eff8f2;
+  --message-border: #b9dcc8;
+  color: #1f4937;
+}
+
+.message-fail {
+  --message-accent: #b54747;
+  --message-bg: #fff1f1;
+  --message-border: #efc1c1;
+  color: #5e2424;
+}
+
+.message-info {
+  --message-accent: #4d3657;
+  --message-bg: #f6f3f9;
+  --message-border: #d8cde0;
+  color: #2f2738;
+}
+
+.message-icon {
+  flex: 0 0 22px;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 3px;
+  color: #fff;
+  background-color: var(--message-accent);
+  border-radius: 50%;
+}
+
+.message-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  color: currentColor;
+  background-color: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.message-close:hover {
+  opacity: 1;
+  background-color: #0000000f;
+}
+
+.message-close:active {
+  background-color: #0000001a;
+}
+
+.message-close:focus-visible {
+  outline: 2px solid var(--message-accent);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.message-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--message-accent);
+  opacity: 0.5;
+  transform-origin: left center;
+  animation-name: message-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+@keyframes message-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.message-enter-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.message-enter-from {
+  opacity: 0;
+  transform: translateX(24px) scale(0.98);
+}
+
+/*
+  离场用独立的 keyframes 动画而不是过渡：
+  离场元素同时会被 TransitionGroup 加上 .message-move（过渡 transform）并写入内联 transform 做 FLIP，
+  过渡会被覆盖/抢占，导致淡出和右滑消失失效；动画的优先级高于内联样式，可保证动画完整播放。
+  位置与尺寸由 beforeMessageLeave 固定在离场前的那一刻，容器收缩时也不会塌陷或重排。
+*/
+.message-leave-active {
+  position: absolute;
+  top: var(--message-leave-top, auto);
+  right: 0;
+  width: var(--message-leave-width, max-content);
+  height: var(--message-leave-height, auto);
+  max-width: var(--message-max-width);
+  transition: none;
+  animation: message-leave 0.2s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes message-leave {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+  }
+}
+
+.message-move:not(.message-leave-active) {
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 520px) {
+  #message-container {
+    --message-max-width: min(250px, calc(100vw - 16px));
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .message-enter-active,
+  .message-move:not(.message-leave-active),
+  .message-close {
+    transition: none;
+  }
+
+  .message-leave-active {
+    animation: none;
+  }
+
+  .message-progress {
+    display: none;
+  }
+}

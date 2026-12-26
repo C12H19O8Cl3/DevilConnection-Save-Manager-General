@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta lang="zh-CN">
+  <meta name="viewport" content="user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevilConnection Save Manager</title>
+  <!--link rel="stylesheet" href="./styles-global.css">
+  <link rel="stylesheet" href="./styles-file-dropzone.css">
+  <link rel="stylesheet" href="./styles-home.css">
+  <link rel="stylesheet" href="./styles-tyrano-sav.css">
+  <link rel="stylesheet" href="./styles-vue-animation.css">
+  <link rel="stylesheet" href="./styles-editor-documents.css">
+  <script src="./vconsole.min.js"></script>
+  <script>
+    new VConsole();
+  </script>
+  <script src="./jquery-4.1.0.js"></script>
+  <script src="./vue-3.5.47.js"></script>
+  <script src="./jszip-3.10.1.js"></script>
+  <script src="./markdown-it-14.3.4.js"></script-->
+</head>
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-circle" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="icon-circle-check" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></symbol>
+  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+  </svg>
+
+  <h1 id="title" class="monospc">
+    <span style="color:#4d3657">Devil</span><span style="color:#2f463e">Connection</span> Save Manager (Web)
+  </h1>
+  <noscript>你用的浏览器不支持JavaScript，网页无法运作。</noscript>
+
+  <!-- 主程序 -->
+  <div
+    id="app"
+    class="main-container"
+    style="border: 2px solid #ddd;"
+    v-cloak
+  ></div>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+
+</html>
