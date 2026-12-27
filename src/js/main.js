@@ -3,6 +3,7 @@ import { createApp } from 'vue'
 
 import App from '../App.vue'
 import { info, errorDialog, resPaths } from './context.js'
+import documentList from '../assets/documents/list.json'
 
 import '../css/styles-global.css';
 import '../css/styles-message.css';
@@ -21,7 +22,6 @@ async function init() {
     sfInfo: await fetch(resPaths.sf).then(resp => resp.json()),
     ...await fetch(resPaths.collection).then(resp => resp.json())
   });
-  const documentList = await fetch(resPaths.documentList).then(resp => resp.json());
 
   createApp(App, { documentList }).mount('#app');
 

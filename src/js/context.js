@@ -4,6 +4,10 @@ import $ from 'jquery';
 
 import api from '../lib/fs/FSA2FS';
 
+import usageDocument from '../assets/documents/usage.md?raw';
+import saveMechanismDocument from '../assets/documents/save-mechanism.md?raw';
+import loopMechanismDocument from '../assets/documents/loop-mechanism.md?raw';
+
 window.FSA2FS = api;
 
 export const Markdown = new MarkdownIt({
@@ -48,10 +52,15 @@ export const resPaths = {
   f: new URL('../assets/variable-data/f.json', import.meta.url).href,
   collection: new URL('../assets/variable-data/collections.json', import.meta.url).href,
   killCover: new URL('../assets/images/kill.png', import.meta.url).href,
-  noSaveCover: new URL('../assets/images/no-save.png', import.meta.url).href,
-  documentList: new URL('../assets/documents/list.json', import.meta.url).href,
-  usageDocument: new URL('../assets/documents/usage.md', import.meta.url).href
+  noSaveCover: new URL('../assets/images/no-save.png', import.meta.url).href
 };
+
+/** 文档正文在构建时以原始文本打包进脚本，文件名与 documents/list.json 中的 path 对应 */
+export const documentSources = Object.freeze({
+  'usage.md': usageDocument,
+  'save-mechanism.md': saveMechanismDocument,
+  'loop-mechanism.md': loopMechanismDocument
+});
 
 export const CATEGORY_CN = {
   kill: '狂信徒相关',

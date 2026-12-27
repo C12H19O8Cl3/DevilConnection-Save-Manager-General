@@ -485,8 +485,7 @@ export default App;
           <div v-if="!documents.items.length" class="documents-empty">暂无文档</div>
         </nav>
         <main class="documents-reader" aria-live="polite">
-          <div v-if="documents.loading" class="documents-status">正在加载文档…</div>
-          <div v-else-if="documents.error" class="documents-status documents-error" role="alert">
+          <div v-if="documents.error" class="documents-status documents-error" role="alert">
             {{ documents.error }}
           </div>
           <div v-else-if="documents.selectedPath" class="documents-markdown" v-html="documents.renderedContent"></div>

@@ -6,6 +6,7 @@ import {
   PAGE_ORDER,
   PHOTO_PAGE_SIZE,
   resPaths,
+  documentSources,
   stat,
   info,
   errorDialog,
@@ -102,12 +103,9 @@ export default {
         items: this.documentList,
         selectedPath: '',
         renderedContent: '',
-        loading: false,
         error: ''
       },
-      pageTransitionName: 'page-forward',
-      documentCache: {},
-      tutorialMarkdown: ''
+      pageTransitionName: 'page-forward'
     };
   },
   mounted() {
@@ -444,29 +442,12 @@ export default {
       }
       this.welcomeDialog.open = false;
     },
-    async openTutorialFromWelcome() {
+    openTutorialFromWelcome() {
       this.dismissWelcome();
-      this.showHtmlDialog('<p class="documents-status">正在加载教程…</p>', '使用教程');
-
-      try {
-        if (!this.tutorialMarkdown) {
-          const response = await fetch(resPaths.usageDocument);
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-          this.tutorialMarkdown = await response.text();
-        }
-        this.showHtmlDialog(
-          `<div class="documents-markdown">${Markdown.render(this.tutorialMarkdown)}</div>`,
-          '使用教程'
-        );
-      } catch (error) {
-        const message = String(error instanceof Error ? error.message : error)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-        this.showHtmlDialog(`<p class="documents-error">教程加载失败：${message}</p>`, '使用教程');
-      }
+      this.showHtmlDialog(
+        `<div class="documents-markdown">${Markdown.render(documentSources['usage.md'])}</div>`,
+        '使用教程'
+      );
     },
     getSortedSFKeys(category) {
       return this.getSortedVariableKeys(this.info.sfInfo, category);
@@ -829,40 +810,21 @@ export default {
       result.date = fSaveObject.save_date;
       return result;
     },
-    async openDocument(item) {
-      if (this.documents.selectedPath === item.path &&
-        (this.documents.loading || this.documents.renderedContent)) {
+    openDocument(item) {
+      if (this.documents.selectedPath === item.path && this.documents.renderedContent) {
         return;
       }
 
       this.documents.selectedPath = item.path;
       this.documents.renderedContent = '';
-      this.documents.loading = true;
       this.documents.error = '';
 
-      try {
-        if (this.documentCache[item.name]) {
-          this.documents.renderedContent = Markdown.render(this.documentCache[item.name]);
-          this.documents.loading = false;
-        }
-        const response = await fetch(item.path);
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const markdown = await response.text();
-        this.documentCache[item.name] = markdown;
-        if (this.documents.selectedPath === item.path) {
-          this.documents.renderedContent = Markdown.render(markdown);
-        }
-      } catch (error) {
-        if (this.documents.selectedPath === item.path) {
-          this.documents.error = `文档加载失败：${error instanceof Error ? error.message : String(error)}`;
-        }
-      } finally {
-        if (this.documents.selectedPath === item.path) {
-          this.documents.loading = false;
-        }
+      const markdown = documentSources[item.path];
+      if (markdown === undefined) {
+        this.documents.error = `文档加载失败：未知文档 ${item.path}`;
+        return;
       }
+      this.documents.renderedContent = Markdown.render(markdown);
     },
     exportSave() {
       this.zipExport.stage = 'confirm';
