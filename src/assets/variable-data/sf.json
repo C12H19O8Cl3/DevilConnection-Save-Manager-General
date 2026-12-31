@@ -10,24 +10,32 @@
     "category": "kill",
     "scope": "permanent",
     "tags": [
+      "edit:save-danger",
       "purpose:fix-save",
+      "purpose:unlock-fanatic",
+      "scope:permanent",
+      "content:fanatic",
       "content:kill"
     ]
   },
   "killed": {
     "order": 2,
     "type": "number",
-    "description": "狂信徒线完成次数",
+    "description": "是否曾到达狂信徒线的“杀害彼得”结局",
     "count": 4,
     "riskLevel": "high",
-    "detailedDescription": "<p>狂信徒线完成次数。</p>\n<p>第3天连结拉倪亚（掐死德比伦结局）或彼得（捅死彼得结局）后与红NEO对话完成，该变量自动<code>+1</code>，同时游戏闪退。</p>\n",
-    "detailedDescriptionMarkdown": "狂信徒线完成次数。\n\n第3天连结拉倪亚（掐死德比伦结局）或彼得（捅死彼得结局）后与红NEO对话完成，该变量自动`+1`，同时游戏闪退。",
+    "detailedDescription": "<p>是否曾到达狂信徒线的“杀害彼得”结局（一次性标记，不是完成次数）。</p>\n<p>在彼得线选择“杀了他”并走到红NEO结局时由<code>scenario_Peter.ks</code>设为<code>1</code>，之后不再累加，也没有找到任何显式清零的脚本。它会让设置页的提示文字与历史记录背景变成狂信徒风格，但不是解锁禁忌魔法的条件。</p>\n<p>通过设置页回到一周目时，它不在保留白名单中，会被清除。</p>\n",
+    "detailedDescriptionMarkdown": "是否曾到达狂信徒线的“杀害彼得”结局（一次性标记，不是完成次数）。\n\n在彼得线选择“杀了他”并走到红NEO结局时由`scenario_Peter.ks`设为`1`，之后不再累加，也没有找到任何显式清零的脚本。它会让设置页的提示文字与历史记录背景变成狂信徒风格，但不是解锁禁忌魔法的条件。\n\n通过设置页回到一周目时，它不在保留白名单中，会被清除。",
     "category": "kill",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
+      "purpose:fix-save",
       "purpose:unlock-fanatic",
+      "scope:permanent",
+      "content:fanatic",
       "content:kill",
-      "state:counter"
+      "state:triggered"
     ]
   },
   "killWarning": {
@@ -42,6 +50,11 @@
     "category": "kill",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
+      "purpose:fix-save",
+      "purpose:unlock-fanatic",
+      "scope:permanent",
+      "content:fanatic",
       "content:kill",
       "state:triggered"
     ]
@@ -58,7 +71,9 @@
     "category": "kill",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:unlock-fanatic",
+      "scope:permanent",
       "content:fanatic",
       "state:triggered"
     ]
@@ -74,7 +89,9 @@
     "category": "kill",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:unlock-fanatic",
+      "scope:permanent",
       "content:fanatic",
       "state:triggered"
     ]
@@ -90,7 +107,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:character"
     ]
   },
@@ -105,21 +124,28 @@
     "category": "collection",
     "scope": "run",
     "tags": [
+      "edit:unsafe",
+      "purpose:edit-characters",
+      "scope:run",
       "content:character"
     ]
   },
   "allCharactersOpen": {
     "order": 8,
     "type": "number-switch",
-    "description": "是否解锁了所有角色图鉴",
+    "description": "是否将全部角色类别计入图鉴统计（完成姆姆相关剧情后置1）",
     "count": 6,
     "riskLevel": "medium",
-    "detailedDescription": "<p>是否解锁了所有角色图鉴。</p>\n<p>该变量往往由其他变量推导而覆盖，不建议修改。</p>\n",
-    "detailedDescriptionMarkdown": "是否解锁了所有角色图鉴。\n\n该变量往往由其他变量推导而覆盖，不建议修改。",
+    "detailedDescription": "<p>完成姆姆相关剧情后由<code>scenario_muumuu.ks</code>设为<code>1</code>；图鉴统计会据此把全部角色类别计入总数。</p>\n<p>它不是由其他变量实时推导的缓存，而是剧情自动标记；回到最初的轮回时会被清除，不建议随意修改。</p>\n",
+    "detailedDescriptionMarkdown": "完成姆姆相关剧情后由`scenario_muumuu.ks`设为`1`；图鉴统计会据此把全部角色类别计入总数。\n\n它不是由其他变量实时推导的缓存，而是剧情自动标记；回到最初的轮回时会被清除，不建议随意修改。",
     "category": "collection",
     "scope": "run",
     "tags": [
-      "content:character"
+      "edit:caution",
+      "purpose:complete-collection",
+      "scope:run",
+      "content:character",
+      "state:triggered"
     ]
   },
   "collectedEndings": {
@@ -133,7 +159,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:ending"
     ]
   },
@@ -143,11 +171,13 @@
     "description": "已收集结局列表",
     "count": 11,
     "riskLevel": "critical",
-    "detailedDescription": "<p>已收集的结局编号列表，包括隐藏结局。</p>\n<p>与<code>collectedEndings</code>的区别在于回到最初的轮回时不会重置。</p>\n",
-    "detailedDescriptionMarkdown": "已收集的结局编号列表，包括隐藏结局。\n\n与`collectedEndings`的区别在于回到最初的轮回时不会重置。",
+    "detailedDescription": "<p>已收集的结局编号列表，包括隐藏结局。</p>\n<p>与<code>collectedEndings</code>的区别在于回到最初的轮回时会重置。</p>\n",
+    "detailedDescriptionMarkdown": "已收集的结局编号列表，包括隐藏结局。\n\n与`collectedEndings`的区别在于回到最初的轮回时会重置。",
     "category": "collection",
     "scope": "run",
     "tags": [
+      "edit:unsafe",
+      "scope:run",
       "content:ending"
     ]
   },
@@ -162,8 +192,12 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "purpose:complete-collection",
+      "scope:permanent",
       "content:ending",
+      "content:gallery",
       "state:triggered"
     ]
   },
@@ -178,6 +212,8 @@
     "category": "collection",
     "scope": "temp",
     "tags": [
+      "edit:caution",
+      "scope:temp",
       "content:character"
     ]
   },
@@ -193,7 +229,11 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
-      "content:loop"
+      "edit:caution",
+      "purpose:change-progress",
+      "scope:permanent",
+      "content:loop",
+      "state:counter"
     ]
   },
   "sticker": {
@@ -207,7 +247,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:sticker"
     ]
   },
@@ -222,6 +264,8 @@
     "category": "collection",
     "scope": "temp",
     "tags": [
+      "edit:derived",
+      "scope:temp",
       "content:sticker",
       "state:counter"
     ]
@@ -237,7 +281,10 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:complete-collection",
+      "scope:permanent",
+      "content:mp",
       "state:counter"
     ]
   },
@@ -252,6 +299,10 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
+      "scope:permanent",
+      "content:mp",
+      "content:judgment",
       "state:counter"
     ]
   },
@@ -266,7 +317,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:gallery"
     ]
   },
@@ -281,7 +334,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:omake"
     ]
   },
@@ -296,7 +351,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:omake"
     ]
   },
@@ -311,7 +368,9 @@
     "category": "collection",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:complete-collection",
+      "scope:permanent",
       "content:album",
       "state:triggered"
     ]
@@ -327,7 +386,10 @@
     "category": "collection",
     "scope": "temp",
     "tags": [
-      "content:album"
+      "edit:derived",
+      "scope:temp",
+      "content:album",
+      "content:ui"
     ]
   },
   "loopCount": {
@@ -341,7 +403,11 @@
     "category": "loop",
     "scope": "run",
     "tags": [
-      "content:loop"
+      "edit:unsafe",
+      "purpose:change-progress",
+      "scope:run",
+      "content:loop",
+      "state:counter"
     ]
   },
   "loopRecord": {
@@ -355,21 +421,26 @@
     "category": "loop",
     "scope": "temp",
     "tags": [
+      "edit:caution",
+      "scope:temp",
       "content:loop"
     ]
   },
   "resetToLoop1": {
     "order": 25,
     "type": "number-switch",
-    "description": "是否通过设置页面【返回一周目】回到一周目",
+    "description": "是否曾通过设置页面【回到最初的轮回】重置过游戏（仅记录）",
     "count": 1,
     "riskLevel": "medium",
-    "detailedDescription": "<p>是否通过设置页面【回到最初的轮回】回到一周目。</p>\n",
-    "detailedDescriptionMarkdown": "是否通过设置页面【回到最初的轮回】回到一周目。",
+    "detailedDescription": "<p>一次性记录标记：通过设置页面【回到最初的轮回】重置游戏时，<code>delete_all_data.js</code>会保留它并设为<code>1</code>；真结局结语会据此选择特殊台词。</p>\n<p>该变量本身不会执行重置，手动改成<code>1</code>也不会删档或回到一周目。</p>\n",
+    "detailedDescriptionMarkdown": "一次性记录标记：通过设置页面【回到最初的轮回】重置游戏时，`delete_all_data.js`会保留它并设为`1`；真结局结语会据此选择特殊台词。\n\n该变量本身不会执行重置，手动改成`1`也不会删档或回到一周目。",
     "category": "loop",
     "tags": [
+      "edit:caution",
       "purpose:reset-progress",
-      "content:loop"
+      "scope:permanent",
+      "content:loop",
+      "state:triggered"
     ]
   },
   "trueCount": {
@@ -383,7 +454,9 @@
     "category": "loop",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:counter"
     ]
@@ -399,7 +472,10 @@
     "category": "loop",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:unlock-fanatic",
+      "scope:permanent",
+      "content:fanatic",
       "content:neovalue",
       "state:counter"
     ]
@@ -415,7 +491,11 @@
     "category": "loop",
     "scope": "temp",
     "tags": [
-      "purpose:speedrun"
+      "edit:safe",
+      "purpose:speedrun",
+      "scope:temp",
+      "content:loop",
+      "content:speedrun"
     ]
   },
   "resetFromChapter4": {
@@ -429,7 +509,9 @@
     "category": "loop",
     "scope": "permanent",
     "tags": [
+      "edit:unsafe",
       "purpose:reset-progress",
+      "scope:permanent",
       "content:loop",
       "state:triggered"
     ]
@@ -445,6 +527,9 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
+      "content:character",
       "content:fanatic",
       "state:triggered"
     ]
@@ -460,6 +545,8 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
       "content:character",
       "state:triggered"
     ]
@@ -475,6 +562,9 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
+      "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ]
@@ -490,7 +580,9 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ]
@@ -506,6 +598,9 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
+      "content:ending",
       "content:neovalue",
       "state:triggered"
     ]
@@ -521,7 +616,10 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
       "content:ending",
+      "content:omake",
       "state:counter"
     ]
   },
@@ -536,7 +634,10 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
       "content:character",
+      "content:fanatic",
       "state:triggered"
     ]
   },
@@ -551,6 +652,8 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
       "content:character",
       "state:triggered"
     ]
@@ -566,6 +669,8 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
       "content:ending",
       "content:omake",
       "state:triggered"
@@ -583,7 +688,9 @@
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ]
@@ -591,15 +698,17 @@
   "loadAutoSaveTutorial": {
     "order": 40,
     "type": "number-switch",
-    "description": "是否加载自动保存教程",
+    "description": "是否已经触发过自动存档教程",
     "count": 2,
     "riskLevel": "medium",
-    "detailedDescription": "<p>是否加载自动保存教程。</p>\n",
-    "detailedDescriptionMarkdown": "是否加载自动保存教程。",
+    "detailedDescription": "<p>一次性教程标记。</p>\n<p>首次观看END1、3、5、9、10之一的小剧场后，由<code>gekizyou_END_menu.ks</code>设为<code>1</code>，同时把<code>sf.showAutoSaveTutorial</code>设为<code>1</code>；之后不再重复触发。</p>\n",
+    "detailedDescriptionMarkdown": "一次性教程标记。\n\n首次观看END1、3、5、9、10之一的小剧场后，由`gekizyou_END_menu.ks`设为`1`，同时把`sf.showAutoSaveTutorial`设为`1`；之后不再重复触发。",
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
       "purpose:skip-content",
+      "scope:permanent",
       "content:tutorial",
       "state:triggered"
     ]
@@ -607,44 +716,53 @@
   "showAutoSaveTutorial": {
     "order": 41,
     "type": "number-switch",
-    "description": "是否显示自动保存教程",
+    "description": "是否在下次打开读档页时显示自动存档教程（一次性）",
     "count": 1,
     "riskLevel": "medium",
-    "detailedDescription": "<p>是否显示自动保存教程。</p>\n",
-    "detailedDescriptionMarkdown": "是否显示自动保存教程。",
+    "detailedDescription": "<p>待显示的自动存档教程标记。</p>\n<p><code>gekizyou_END_menu.ks</code>会把它设为<code>1</code>；下次打开读档页时，引擎（<code>kag.menu.js</code>）读取后立即清零并显示教程浮层。</p>\n",
+    "detailedDescriptionMarkdown": "待显示的自动存档教程标记。\n\n`gekizyou_END_menu.ks`会把它设为`1`；下次打开读档页时，引擎（`kag.menu.js`）读取后立即清零并显示教程浮层。",
     "category": "plotFlag",
     "scope": "temp",
     "tags": [
+      "edit:derived",
       "purpose:skip-content",
+      "scope:temp",
       "content:tutorial",
+      "content:ui",
       "state:triggered"
     ]
   },
   "epilogueName": {
     "order": 42,
     "type": "number",
-    "description": "[?] 用途未知",
+    "description": "进入后日谈时使用的玩家名称",
     "count": 4,
     "riskLevel": "low",
-    "detailedDescription": "",
-    "detailedDescriptionMarkdown": "",
+    "detailedDescription": "<p>真结局通关时保存的玩家名称，进入后日谈（<code>Devil_Chapter1.ks</code>）时用来覆盖<code>f.name</code>。</p>\n<p>在<code>Chapter4_trueEND2.ks</code>中赋值为当时的<code>f.name</code>，并被“回到一周目”保留。</p>\n",
+    "detailedDescriptionMarkdown": "真结局通关时保存的玩家名称，进入后日谈（`Devil_Chapter1.ks`）时用来覆盖`f.name`。\n\n在`Chapter4_trueEND2.ks`中赋值为当时的`f.name`，并被“回到一周目”保留。",
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
-      "content:ending"
+      "edit:safe",
+      "purpose:change-player",
+      "scope:permanent",
+      "content:player"
     ]
   },
   "loopRecorded": {
     "order": 43,
     "type": "boolean",
-    "description": "真结局界面NEO结语使用的临时变量",
+    "description": "是否已播放过按循环次数判定的NEO特殊结语（一次性标记）",
     "count": 2,
     "riskLevel": "medium",
-    "detailedDescription": "<p>真结局界面NEO结语使用的临时变量。</p>\n",
-    "detailedDescriptionMarkdown": "真结局界面NEO结语使用的临时变量。",
+    "detailedDescription": "<p>真结局结语分支的一次性标记。</p>\n<p>在非首次通关的真结局结语判定中，若<code>sf.loopRecord</code>（本次通关记录的循环次数）达到<code>10</code>，且此前没有播放过该分支，则会播放NEO的特殊结语并由<code>Chapter4_trueEND2.ks</code>把此变量设为<code>1</code>，防止再次播放；它不是临时缓存。</p>\n",
+    "detailedDescriptionMarkdown": "真结局结语分支的一次性标记。\n\n在非首次通关的真结局结语判定中，若`sf.loopRecord`（本次通关记录的循环次数）达到`10`，且此前没有播放过该分支，则会播放NEO的特殊结语并由`Chapter4_trueEND2.ks`把此变量设为`1`，防止再次播放；它不是临时缓存。",
     "category": "plotFlag",
     "scope": "permanent",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
+      "content:loop",
       "content:ending",
       "state:triggered"
     ]
@@ -659,7 +777,13 @@
     "detailedDescriptionMarkdown": "背景视频音量。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:audio"
+    ]
   },
   "_system_config_bgm_volume": {
     "order": 45,
@@ -671,7 +795,13 @@
     "detailedDescriptionMarkdown": "背景音乐音量。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:audio"
+    ]
   },
   "_system_config_se_volume": {
     "order": 46,
@@ -683,7 +813,13 @@
     "detailedDescriptionMarkdown": "音效音量。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:audio"
+    ]
   },
   "_config_ch_speed": {
     "order": 47,
@@ -695,7 +831,13 @@
     "detailedDescriptionMarkdown": "文本显示速度。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:ui"
+    ]
   },
   "fullscreen": {
     "order": 48,
@@ -707,7 +849,13 @@
     "detailedDescriptionMarkdown": "是否开启全屏。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:ui"
+    ]
   },
   "lightMode": {
     "order": 49,
@@ -719,7 +867,13 @@
     "detailedDescriptionMarkdown": "轻量模式开关。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:ui"
+    ]
   },
   "censorship": {
     "order": 50,
@@ -731,7 +885,13 @@
     "detailedDescriptionMarkdown": "和谐魔法开关。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:caution",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:ui"
+    ]
   },
   "saveListNo": {
     "order": 51,
@@ -743,7 +903,13 @@
     "detailedDescriptionMarkdown": "存档列表当前页码。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "purpose:manage-save",
+      "scope:temp",
+      "content:save",
+      "content:ui"
+    ]
   },
   "currentSaveNo": {
     "order": 52,
@@ -755,7 +921,13 @@
     "detailedDescriptionMarkdown": "上一次保存的存档编号。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "purpose:manage-save",
+      "scope:temp",
+      "content:save",
+      "content:ui"
+    ]
   },
   "_tap_effect": {
     "order": 53,
@@ -767,7 +939,12 @@
     "detailedDescriptionMarkdown": "存储通过 [tap_effect_set] 预设的特效参数对象。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ]
   },
   "initialVars": {
     "order": 54,
@@ -779,7 +956,11 @@
     "detailedDescriptionMarkdown": "`f`变量初始化默认值。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:runtime"
+    ]
   },
   "memory": {
     "order": 55,
@@ -792,7 +973,10 @@
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "content:loop"
+      "edit:unsafe",
+      "scope:permanent",
+      "content:loop",
+      "content:runtime"
     ]
   },
   "record": {
@@ -806,7 +990,11 @@
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "purpose:skip-content"
+      "edit:derived",
+      "purpose:skip-content",
+      "scope:permanent",
+      "content:runtime",
+      "content:read"
     ]
   },
   "showMessage2": {
@@ -819,103 +1007,131 @@
     "detailedDescriptionMarkdown": "是否显示第二消息层；影响 MP、提示与 UI 的可见性。",
     "category": "system",
     "scope": "permanent",
-    "tags": []
+    "tags": [
+      "edit:unsafe",
+      "purpose:configure-game",
+      "scope:permanent",
+      "content:settings",
+      "content:ui"
+    ]
   },
   "_tb_cg_noimage": {
     "order": 58,
     "type": "string",
-    "description": "[?] 用途未知",
+    "description": "CG图鉴的预留占位图文件名",
     "count": 1,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>CG图鉴的预留占位图文件名，在<code>message_window.ks</code>中初始化为<code>noimage.png</code>。</p>\n<p>当前工程内没有找到读取它的逻辑，属于引擎预留或残留字段。</p>\n",
+    "detailedDescriptionMarkdown": "CG图鉴的预留占位图文件名，在`message_window.ks`中初始化为`noimage.png`。\n\n当前工程内没有找到读取它的逻辑，属于引擎预留或残留字段。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:gallery",
+      "content:runtime"
+    ]
   },
   "_tb_replay_noimage": {
     "order": 59,
     "type": "string",
-    "description": "[?] 用途未知",
+    "description": "回想图鉴的预留占位图文件名",
     "count": 1,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>回想图鉴的预留占位图文件名，在<code>message_window.ks</code>中初始化为<code>noimage.png</code>。</p>\n<p>当前工程内没有找到读取它的逻辑，属于引擎预留或残留字段。</p>\n",
+    "detailedDescriptionMarkdown": "回想图鉴的预留占位图文件名，在`message_window.ks`中初始化为`noimage.png`。\n\n当前工程内没有找到读取它的逻辑，属于引擎预留或残留字段。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:gallery",
+      "content:runtime"
+    ]
   },
   "cg_id": {
     "order": 60,
     "type": "object",
-    "description": "[?] 用途未知",
+    "description": "CG开放标识表（引擎预留）",
     "count": 4,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>Tyrano 内核的CG开放记录字典，<code>builder.ks</code>以<code>mp.id</code>为键写入<code>&quot;on&quot;</code>，用于判断CG按钮是否开放。</p>\n<p>当前剧本没有调用对应宏，通常不会影响实际收藏室；真正的画廊解锁见<code>sf.gallery</code>。</p>\n",
+    "detailedDescriptionMarkdown": "Tyrano 内核的CG开放记录字典，`builder.ks`以`mp.id`为键写入`\"on\"`，用于判断CG按钮是否开放。\n\n当前剧本没有调用对应宏，通常不会影响实际收藏室；真正的画廊解锁见`sf.gallery`。",
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "purpose:complete-collection",
-      "content:gallery"
+      "edit:derived",
+      "scope:permanent",
+      "content:gallery",
+      "content:runtime"
     ]
   },
   "cg_view": {
     "order": 61,
     "type": "object",
-    "description": "[?] 用途未知",
+    "description": "已浏览CG资源记录（引擎预留）",
     "count": 4,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>Tyrano 内核的已浏览CG记录字典，<code>tyrano.ks</code>在调用<code>[cg]</code>宏时以图片资源名为键写入<code>&quot;on&quot;</code>，用于画廊显示。</p>\n<p>当前剧本未调用该宏，通常不会影响实际收藏室；真正的画廊解锁见<code>sf.gallery</code>。</p>\n",
+    "detailedDescriptionMarkdown": "Tyrano 内核的已浏览CG记录字典，`tyrano.ks`在调用`[cg]`宏时以图片资源名为键写入`\"on\"`，用于画廊显示。\n\n当前剧本未调用该宏，通常不会影响实际收藏室；真正的画廊解锁见`sf.gallery`。",
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "purpose:complete-collection",
-      "content:gallery"
+      "edit:derived",
+      "scope:permanent",
+      "content:gallery",
+      "content:runtime"
     ]
   },
   "replay_id": {
     "order": 62,
     "type": "object",
-    "description": "[?] 用途未知",
+    "description": "回想开放标识表（引擎预留）",
     "count": 4,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>Tyrano 内核的回想开放记录字典，<code>builder.ks</code>以<code>mp.id</code>为键写入<code>&quot;on&quot;</code>，用于判断回想按钮是否开放。</p>\n<p>当前剧本没有调用对应宏，通常不会影响实际收藏室；番外与小剧场进度见<code>sf.ngScene</code>、<code>sf.omakes</code>。</p>\n",
+    "detailedDescriptionMarkdown": "Tyrano 内核的回想开放记录字典，`builder.ks`以`mp.id`为键写入`\"on\"`，用于判断回想按钮是否开放。\n\n当前剧本没有调用对应宏，通常不会影响实际收藏室；番外与小剧场进度见`sf.ngScene`、`sf.omakes`。",
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "purpose:complete-collection",
-      "content:gallery"
+      "edit:derived",
+      "scope:permanent",
+      "content:gallery",
+      "content:runtime"
     ]
   },
   "replay_view": {
     "order": 63,
     "type": "object",
-    "description": "[?] 用途未知",
+    "description": "已浏览回想条目记录（引擎预留）",
     "count": 5,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>Tyrano 内核的已浏览回想记录字典，<code>tyrano.ks</code>在调用<code>[setreplay]</code>宏时以回想名为键写入存储位置和目标标签。</p>\n<p>当前剧本未调用该宏，通常不会影响实际收藏室；番外与小剧场进度见<code>sf.ngScene</code>、<code>sf.omakes</code>。</p>\n",
+    "detailedDescriptionMarkdown": "Tyrano 内核的已浏览回想记录字典，`tyrano.ks`在调用`[setreplay]`宏时以回想名为键写入存储位置和目标标签。\n\n当前剧本未调用该宏，通常不会影响实际收藏室；番外与小剧场进度见`sf.ngScene`、`sf.omakes`。",
     "category": "system",
     "scope": "permanent",
     "tags": [
-      "purpose:complete-collection",
-      "content:gallery"
+      "edit:derived",
+      "scope:permanent",
+      "content:gallery",
+      "content:runtime"
     ]
   },
   "system": {
     "order": 64,
     "type": "object",
-    "description": "[?] 用途未知",
+    "description": "Tyrano引擎系统信息",
     "count": 0,
     "riskLevel": "low",
-    "detailedDescription": "<p>[?] 用途未知</p>\n",
-    "detailedDescriptionMarkdown": "[?] 用途未知",
+    "detailedDescription": "<p>Tyrano 引擎初始化的系统信息对象，例如<code>autosave</code>表示启动时是否存在自动存档；它不是游戏设置。</p>\n",
+    "detailedDescriptionMarkdown": "Tyrano 引擎初始化的系统信息对象，例如`autosave`表示启动时是否存在自动存档；它不是游戏设置。",
     "category": "system",
     "scope": "temp",
-    "tags": []
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:runtime"
+    ]
   },
   "hensuu": {
     "order": 65,
@@ -923,9 +1139,14 @@
     "description": "残留无用变量",
     "count": 1,
     "riskLevel": "low",
-    "detailedDescription": "<p>残留无用变量</p>\n",
-    "detailedDescriptionMarkdown": "残留无用变量",
+    "detailedDescription": "<p>仅在调试/彩蛋脚本<code>AAAAkarioki.ks</code>中被读取；正常流程中未找到赋值或实际用途。</p>\n",
+    "detailedDescriptionMarkdown": "仅在调试/彩蛋脚本`AAAAkarioki.ks`中被读取；正常流程中未找到赋值或实际用途。",
     "category": "system",
-    "tags": []
+    "tags": [
+      "edit:unknown",
+      "scope:permanent",
+      "content:runtime",
+      "content:unknown"
+    ]
   }
 }

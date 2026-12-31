@@ -1,4 +1,5 @@
 node_modules
+temp-gamefile
 
 dist
 dist-ssr

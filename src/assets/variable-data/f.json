@@ -7,7 +7,12 @@
     "count": 520,
     "detailedDescriptionMarkdown": "玩家名称。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "purpose:change-player",
+      "scope:permanent",
+      "content:player"
+    ],
     "detailedDescription": "<p>玩家名称。</p>"
   },
   "past_name": {
@@ -18,7 +23,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "上一周目的玩家名称。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:run",
+      "content:player",
+      "content:loop"
+    ],
     "detailedDescription": "<p>上一周目的玩家名称。</p>"
   },
   "call_name": {
@@ -29,7 +39,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "起名阶段玩家输入的名字。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:player",
+      "content:ending"
+    ],
     "detailedDescription": "<p>起名阶段玩家输入的名字。</p>"
   },
   "syo": {
@@ -41,6 +56,9 @@
     "detailedDescriptionMarkdown": "本周目是否使用“召唤师”作为名称。",
     "category": "player",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:player",
       "state:triggered"
     ],
     "detailedDescription": "<p>本周目是否使用“召唤师”作为名称。</p>"
@@ -48,13 +66,19 @@
   "seibetu": {
     "order": 5,
     "type": "number-switch",
-    "description": "性别（1为雄性，0为雌性），决定部分场景的称呼",
+    "description": "性别（1为雄性，2为雌性），决定部分场景的称呼",
     "count": 103,
     "riskLevel": "low",
-    "detailedDescriptionMarkdown": "性别（1为雄性，0为雌性），决定部分场景的称呼。\n\n（在中文环境下比较难体现出来。）",
+    "detailedDescriptionMarkdown": "性别（1为雄性，2为雌性），决定部分场景的称呼。\n\n选择双性时`f.hutanari`为`1`，`f.seibetu`为`2`；在中文环境下部分称呼差异较难体现。",
     "category": "player",
-    "tags": [],
-    "detailedDescription": "<p>性别（1为雄性，0为雌性），决定部分场景的称呼。</p>\n<p>（在中文环境下比较难体现出来。）</p>"
+    "tags": [
+      "edit:safe",
+      "purpose:change-player",
+      "scope:permanent",
+      "content:player",
+      "state:selector"
+    ],
+    "detailedDescription": "<p>性别（1为雄性，2为雌性），决定部分场景的称呼。</p>\n<p>选择双性时<code>f.hutanari</code>为<code>1</code>，<code>f.seibetu</code>为<code>2</code>；在中文环境下部分称呼差异较难体现。</p>\n"
   },
   "past_sex": {
     "order": 6,
@@ -65,7 +89,11 @@
     "detailedDescriptionMarkdown": "上一周目的性别。",
     "category": "player",
     "tags": [
-      "content:loop"
+      "edit:derived",
+      "scope:run",
+      "content:player",
+      "content:loop",
+      "state:selector"
     ],
     "detailedDescription": "<p>上一周目的性别。</p>"
   },
@@ -77,7 +105,13 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "是否双性。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "purpose:change-player",
+      "scope:permanent",
+      "content:player",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>是否双性。</p>"
   },
   "debiName": {
@@ -88,7 +122,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "恶魔名，少数场景下显示于角色名称标签。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:player",
+      "content:character"
+    ],
     "detailedDescription": "<p>恶魔名，少数场景下显示于角色名称标签。</p>"
   },
   "debirun2": {
@@ -99,7 +138,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "取名是否包含\"德比伦\"。",
     "category": "player",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:player",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>取名是否包含&quot;德比伦&quot;。</p>"
   },
   "end_complete": {
@@ -111,7 +155,11 @@
     "detailedDescriptionMarkdown": "普通结局是否已全部收集到收集完成状态。用于切换最终周目、库皮亚提示和结局收集分支。",
     "category": "collection",
     "tags": [
+      "edit:unsafe",
+      "purpose:unlock-ending",
       "purpose:complete-collection",
+      "scope:permanent",
+      "content:loop",
       "content:ending",
       "state:triggered"
     ],
@@ -126,7 +174,9 @@
     "detailedDescriptionMarkdown": "摇铃后是否已经看过“所有结局收集完成”这一段对话\n\n因此收集所有结局之后，重新摇铃就可以摸库皮亚以触发这个结局的小剧场，不会卡结局。",
     "category": "collection",
     "tags": [
+      "edit:safe",
       "purpose:complete-collection",
+      "scope:run",
       "content:ending",
       "content:omake",
       "state:triggered"
@@ -142,7 +192,9 @@
     "detailedDescriptionMarkdown": "是否已达成END 28。",
     "category": "collection",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ],
@@ -157,7 +209,9 @@
     "detailedDescriptionMarkdown": "是否已达成END 29。",
     "category": "collection",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ],
@@ -172,7 +226,10 @@
     "detailedDescriptionMarkdown": "是否达成了END 11。",
     "category": "collection",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:permanent",
+      "content:character",
       "content:ending",
       "state:triggered"
     ],
@@ -186,7 +243,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "当前是否允许在拍照中出现德比伦\n\n也就是画面里有了拍照就不能有。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:use-camera",
+      "scope:temp",
+      "content:character",
+      "content:photo"
+    ],
     "detailedDescription": "<p>当前是否允许在拍照中出现德比伦</p>\n<p>也就是画面里有了拍照就不能有。</p>"
   },
   "photoPose": {
@@ -197,7 +260,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "是否允许切换拍照姿势。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:use-camera",
+      "scope:temp",
+      "content:photo"
+    ],
     "detailedDescription": "<p>是否允许切换拍照姿势。</p>"
   },
   "photoNonFixedPose": {
@@ -208,7 +276,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "是否启用非固定拍照姿势\n简单来说，召唤师有特殊动作时，非固定拍照姿势会被禁用，例如连结潘普提摸头时。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:use-camera",
+      "scope:temp",
+      "content:photo"
+    ],
     "detailedDescription": "<p>是否启用非固定拍照姿势\n简单来说，召唤师有特殊动作时，非固定拍照姿势会被禁用，例如连结潘普提摸头时。</p>"
   },
   "cameraEnable": {
@@ -219,7 +292,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "相机功能是否可用。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:caution",
+      "purpose:use-camera",
+      "scope:permanent",
+      "content:photo",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>相机功能是否可用。</p>"
   },
   "memberCount": {
@@ -231,6 +310,9 @@
     "detailedDescriptionMarkdown": "玛奇拍照时的成员计数。",
     "category": "photo",
     "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:photo",
       "state:counter"
     ],
     "detailedDescription": "<p>玛奇拍照时的成员计数。</p>"
@@ -243,7 +325,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "当前可用姿势类型列表。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:use-camera",
+      "scope:temp",
+      "content:photo"
+    ],
     "detailedDescription": "<p>当前可用姿势类型列表。</p>"
   },
   "maki": {
@@ -254,7 +341,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "标记当前拍照页面是否属于玛奇的连结场景。",
     "category": "photo",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:photo"
+    ],
     "detailedDescription": "<p>标记当前拍照页面是否属于玛奇的连结场景。</p>"
   },
   "makiPhotoId": {
@@ -266,6 +358,9 @@
     "detailedDescriptionMarkdown": "玛琦采访支线拍出的三人合照照片ID。\n下一天柯妮登场时，用该ID在报纸上复现缩略图。",
     "category": "photo",
     "tags": [
+      "edit:unsafe",
+      "scope:run",
+      "content:character",
       "content:photo"
     ],
     "detailedDescription": "<p>玛琦采访支线拍出的三人合照照片ID。\n下一天柯妮登场时，用该ID在报纸上复现缩略图。</p>"
@@ -279,6 +374,9 @@
     "detailedDescriptionMarkdown": "连结莉莉卡时拍的照片的ID。",
     "category": "photo",
     "tags": [
+      "edit:unsafe",
+      "scope:run",
+      "content:character",
       "content:photo"
     ],
     "detailedDescription": "<p>连结莉莉卡时拍的照片的ID。</p>"
@@ -292,8 +390,10 @@
     "detailedDescriptionMarkdown": "当前周目序号，第一周目通常从 1 开始。它会控制角色台词、可用分支和结局路线。",
     "category": "loop",
     "tags": [
-      "content:loop",
-      "content:ending"
+      "edit:unsafe",
+      "purpose:change-progress",
+      "scope:run",
+      "content:loop"
     ],
     "detailedDescription": "<p>当前周目序号，第一周目通常从 1 开始。它会控制角色台词、可用分支和结局路线。</p>"
   },
@@ -306,6 +406,9 @@
     "detailedDescriptionMarkdown": "当前章节天数，范围通常为 0–3，对应第 1 至第 4 天。它决定召唤界面、结算和库皮娅的日常台词。",
     "category": "loop",
     "tags": [
+      "edit:unsafe",
+      "purpose:change-progress",
+      "scope:run",
       "content:loop"
     ],
     "detailedDescription": "<p>当前章节天数，范围通常为 0–3，对应第 1 至第 4 天。它决定召唤界面、结算和库皮娅的日常台词。</p>"
@@ -318,7 +421,14 @@
     "riskLevel": "critical",
     "detailedDescriptionMarkdown": "存档副标题。\n\n在大量差分中读取，决定剧情走向。其值与对应周目副标题的对应关系如下：\n\n|`f.subtitle`值|副标题文本|进入条件|\n|-|-|-|\n|`\"bel\"`|～贝尔芬格的探索～|进入狂信徒线|\n|`\"kanou\"`|～可能性的探索～|收集完所有结局|\n|`\"end\"`|～结局的探索～|已输入过德比伦真名|\n|`\"name\"`|～真名的探索～|至少完成过一轮循环|\n|（空字符串）|无|无|",
     "category": "loop",
-    "tags": [],
+    "tags": [
+      "edit:unsafe",
+      "purpose:change-progress",
+      "scope:run",
+      "content:loop",
+      "content:ending",
+      "state:selector"
+    ],
     "detailedDescription": "<p>存档副标题。</p>\n<p>在大量差分中读取，决定剧情走向。其值与对应周目副标题的对应关系如下：</p>\n<table>\n<thead>\n<tr>\n<th><code>f.subtitle</code>值</th>\n<th>副标题文本</th>\n<th>进入条件</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>&quot;bel&quot;</code></td>\n<td>～贝尔芬格的探索～</td>\n<td>进入狂信徒线</td>\n</tr>\n<tr>\n<td><code>&quot;kanou&quot;</code></td>\n<td>～可能性的探索～</td>\n<td>收集完所有结局</td>\n</tr>\n<tr>\n<td><code>&quot;end&quot;</code></td>\n<td>～结局的探索～</td>\n<td>已输入过德比伦真名</td>\n</tr>\n<tr>\n<td><code>&quot;name&quot;</code></td>\n<td>～真名的探索～</td>\n<td>至少完成过一轮循环</td>\n</tr>\n<tr>\n<td>（空字符串）</td>\n<td>无</td>\n<td>无</td>\n</tr>\n</tbody>\n</table>"
   },
   "subtitleText": {
@@ -329,7 +439,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "存档副标题文本。\n\n仅在存档文件中存在，用于存档书展示，不会被读取进游戏内存，原因不明。",
     "category": "loop",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:loop",
+      "content:ui"
+    ],
     "detailedDescription": "<p>存档副标题文本。</p>\n<p>仅在存档文件中存在，用于存档书展示，不会被读取进游戏内存，原因不明。</p>"
   },
   "previousEnding": {
@@ -341,6 +456,9 @@
     "detailedDescriptionMarkdown": "上一周目结局编号（27 - 30）。",
     "category": "loop",
     "tags": [
+      "edit:caution",
+      "purpose:change-progress",
+      "scope:permanent",
       "content:loop",
       "content:ending"
     ],
@@ -355,7 +473,9 @@
     "detailedDescriptionMarkdown": "上一周目是否以END 30结束。",
     "category": "loop",
     "tags": [
-      "content:loop",
+      "edit:caution",
+      "purpose:unlock-ending",
+      "scope:permanent",
       "content:ending",
       "state:triggered"
     ],
@@ -370,7 +490,11 @@
     "detailedDescriptionMarkdown": "后日谈天数。",
     "category": "loop",
     "tags": [
-      "content:loop"
+      "edit:unsafe",
+      "purpose:change-progress",
+      "scope:run",
+      "content:loop",
+      "content:ending"
     ],
     "detailedDescription": "<p>后日谈天数。</p>"
   },
@@ -382,7 +506,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "当前周目已经完整连结过的角色名数组。\n\n有大量的台词、角色解锁等特殊机制依赖这个数组的长度，例如天天有人在群里问的彼得，他的解锁条件是：\n```\n当前周回数 >= 3，且\n当前未收集完所有结局（非即四周目），且\n此列表(f.finished)的长度 除以 3 余 2（即必须是当天最后一个）。\n```\n源代码：\n```\nf =>\n  f.currentLoop >= 3 &&\n  f.finished.length % 3 == 2 &&\n  f.end_complete == 0;\n```",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:unsafe",
+      "purpose:edit-characters",
+      "scope:run",
+      "content:character"
+    ],
     "detailedDescription": "<p>当前周目已经完整连结过的角色名数组。</p>\n<p>有大量的台词、角色解锁等特殊机制依赖这个数组的长度，例如天天有人在群里问的彼得，他的解锁条件是：</p>\n<pre><code>当前周回数 &gt;= 3，且\n当前未收集完所有结局（非即四周目），且\n此列表(f.finished)的长度 除以 3 余 2（即必须是当天最后一个）。\n</code></pre>\n<p>源代码：</p>\n<pre><code>f =&gt;\n  f.currentLoop &gt;= 3 &amp;&amp;\n  f.finished.length % 3 == 2 &amp;&amp;\n  f.end_complete == 0;\n</code></pre>"
   },
   "chara": {
@@ -393,7 +522,12 @@
     "riskLevel": "critical",
     "detailedDescriptionMarkdown": "当前正在连结的角色对象，通常至少包含角色名等数据；读取后会影响连结台词、目标角色和结算逻辑。\n",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:unsafe",
+      "purpose:edit-characters",
+      "scope:run",
+      "content:character"
+    ],
     "detailedDescription": "<p>当前正在连结的角色对象，通常至少包含角色名等数据；读取后会影响连结台词、目标角色和结算逻辑。</p>"
   },
   "index": {
@@ -404,7 +538,11 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "当前角色在当天角色列表的索引（`0 - 角色数 + 1`）。",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character"
+    ],
     "detailedDescription": "<p>当前角色在当天角色列表的索引（<code>0 - 角色数 + 1</code>）。</p>"
   },
   "currentCharacters": {
@@ -415,7 +553,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "当日可召唤角色名数组；顺序和成员会直接影响召唤列表与随机分支。",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:edit-characters",
+      "scope:temp",
+      "content:character"
+    ],
     "detailedDescription": "<p>当日可召唤角色名数组；顺序和成员会直接影响召唤列表与随机分支。</p>"
   },
   "choosable": {
@@ -426,7 +569,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "当前满足条件的可选角色名数组；修改格式或成员可能影响召唤界面选项。",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:edit-characters",
+      "scope:temp",
+      "content:character"
+    ],
     "detailedDescription": "<p>当前满足条件的可选角色名数组；修改格式或成员可能影响召唤界面选项。</p>"
   },
   "charaFile": {
@@ -437,7 +585,12 @@
     "riskLevel": "critical",
     "detailedDescriptionMarkdown": "当前水晶球中的角色立绘文件名。",
     "category": "character",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:ui"
+    ],
     "detailedDescription": "<p>当前水晶球中的角色立绘文件名。</p>"
   },
   "nemumi": {
@@ -448,21 +601,30 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "德比伦睡着的状态分支（1 - 3）。",
     "category": "interaction",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
+      "state:selector"
+    ],
     "detailedDescription": "<p>德比伦睡着的状态分支（1 - 3）。</p>"
   },
   "kubi": {
     "order": 38,
     "type": "number",
-    "description": "召唤场景点击德比伦头部计数",
+    "description": "连结嘎库时是否按下脖子上的按钮（自爆分支）",
     "count": 3,
     "riskLevel": "low",
-    "detailedDescriptionMarkdown": "召唤场景点击德比伦头部计数。",
+    "detailedDescriptionMarkdown": "连结嘎库时是否选择按下脖子上的按钮并进入自爆分支。\n\n`scenario_Gaku.ks`开头设为`0`，选择“按下脖子上的按钮”后设为`1`；`gekizyou_END20.ks`会据此在剧场小剧场中切换台词。它不是摸德比伦头部的互动计数。",
     "category": "interaction",
     "tags": [
-      "state:counter"
+      "edit:safe",
+      "scope:run",
+      "content:character",
+      "state:triggered"
     ],
-    "detailedDescription": "<p>召唤场景点击德比伦头部计数。</p>"
+    "detailedDescription": "<p>连结嘎库时是否选择按下脖子上的按钮并进入自爆分支。</p>\n<p><code>scenario_Gaku.ks</code>开头设为<code>0</code>，选择“按下脖子上的按钮”后设为<code>1</code>；<code>gekizyou_END20.ks</code>会据此在剧场小剧场中切换台词。它不是摸德比伦头部的互动计数。</p>\n"
   },
   "tuno": {
     "order": 39,
@@ -473,6 +635,10 @@
     "detailedDescriptionMarkdown": "摸德比伦角的次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>摸德比伦角的次数。</p>"
@@ -486,6 +652,10 @@
     "detailedDescriptionMarkdown": "召唤界面摸德比伦头次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>召唤界面摸德比伦头次数。</p>"
@@ -499,6 +669,10 @@
     "detailedDescriptionMarkdown": "召唤界面摸德比伦王冠次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>召唤界面摸德比伦王冠次数。</p>"
@@ -512,6 +686,10 @@
     "detailedDescriptionMarkdown": "召唤界面摸德比伦耳朵次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>召唤界面摸德比伦耳朵次数。</p>"
@@ -525,6 +703,10 @@
     "detailedDescriptionMarkdown": "召唤界面摸德比伦其他部位次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>召唤界面摸德比伦其他部位次数。</p>"
@@ -532,13 +714,19 @@
   "neodebi_nade": {
     "order": 44,
     "type": "number-switch",
-    "description": "是否摸过NEO德比伦的头",
+    "description": "本次流程中是否摸过NEO德比伦的头",
     "count": 3,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "上一周目是否摸过NEO德比伦的头。",
+    "detailedDescriptionMarkdown": "本次流程中是否摸过NEO德比伦的头。\n\n在`Chapter4_2kuitomeru.ks`中摸头后设为`1`，之后与库皮娅讨论相关回忆时会据此切换台词；新周目会重新创建`f`变量，它并不会记录“上一周目”。",
     "category": "interaction",
-    "tags": [],
-    "detailedDescription": "<p>上一周目是否摸过NEO德比伦的头。</p>"
+    "tags": [
+      "edit:caution",
+      "scope:run",
+      "content:character",
+      "content:interaction",
+      "state:triggered"
+    ],
+    "detailedDescription": "<p>本次流程中是否摸过NEO德比伦的头。</p>\n<p>在<code>Chapter4_2kuitomeru.ks</code>中摸头后设为<code>1</code>，之后与库皮娅讨论相关回忆时会据此切换台词；新周目会重新创建<code>f</code>变量，它并不会记录“上一周目”。</p>\n"
   },
   "kupya_owari": {
     "order": 45,
@@ -549,6 +737,10 @@
     "detailedDescriptionMarkdown": "与库皮亚【聊天谈话】次数（0 - 11）。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>与库皮亚【聊天谈话】次数（0 - 11）。</p>"
@@ -562,6 +754,10 @@
     "detailedDescriptionMarkdown": "摇铃后，摸库皮亚次数。",
     "category": "interaction",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>摇铃后，摸库皮亚次数。</p>"
@@ -574,7 +770,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "后日谈选择召唤对象时，点击库皮亚产生的随机提示编号。",
     "category": "interaction",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:interaction"
+    ],
     "detailedDescription": "<p>后日谈选择召唤对象时，点击库皮亚产生的随机提示编号。</p>"
   },
   "phrase": {
@@ -585,7 +786,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "德比伦对当前角色的提示台词/短语，选人界面显示。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:ui"
+    ],
     "detailedDescription": "<p>德比伦对当前角色的提示台词/短语，选人界面显示。</p>"
   },
   "tips": {
@@ -596,7 +802,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "召唤场景中德比伦的提示编号，一般取`1 - 12`。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:interaction",
+      "content:ui",
+      "state:counter"
+    ],
     "detailedDescription": "<p>召唤场景中德比伦的提示编号，一般取<code>1 - 12</code>。</p>"
   },
   "hintIdx": {
@@ -607,7 +819,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "摇铃后，库皮亚的提示编号。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ending",
+      "content:ui",
+      "state:counter"
+    ],
     "detailedDescription": "<p>摇铃后，库皮亚的提示编号。</p>"
   },
   "ohaIdx": {
@@ -618,7 +836,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "摇铃后，库皮亚问候台词的编号。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
+      "state:counter"
+    ],
     "detailedDescription": "<p>摇铃后，库皮亚问候台词的编号。</p>"
   },
   "hint": {
@@ -629,7 +853,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "【请求建议】后，库皮亚的结局提示内容。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ending",
+      "content:ui"
+    ],
     "detailedDescription": "<p>【请求建议】后，库皮亚的结局提示内容。</p>"
   },
   "hintLooped": {
@@ -640,7 +869,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "库皮亚的结局提示是否已循环展示过一轮。",
     "category": "phrases",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ending",
+      "content:ui",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>库皮亚的结局提示是否已循环展示过一轮。</p>"
   },
   "mp_100": {
@@ -652,6 +887,9 @@
     "detailedDescriptionMarkdown": "【假装收集到100%MP】使用次数（1 - 4）。",
     "category": "countFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:mp",
       "state:counter"
     ],
     "detailedDescription": "<p>【假装收集到100%MP】使用次数（1 - 4）。</p>"
@@ -665,6 +903,10 @@
     "detailedDescriptionMarkdown": "后日谈不收集魔力的次数。\n\n若后日谈全流程每一次都放置不收集魔力，在调戏德比伦之前会有一个小差分。",
     "category": "countFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:mp",
+      "content:ending",
       "state:counter"
     ],
     "detailedDescription": "<p>后日谈不收集魔力的次数。</p>\n<p>若后日谈全流程每一次都放置不收集魔力，在调戏德比伦之前会有一个小差分。</p>"
@@ -678,6 +920,10 @@
     "detailedDescriptionMarkdown": "本次连结获得鲜艳情感灵气数目。",
     "category": "countFlag",
     "tags": [
+      "edit:caution",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
       "state:counter"
     ],
     "detailedDescription": "<p>本次连结获得鲜艳情感灵气数目。</p>"
@@ -685,80 +931,105 @@
   "zeroPoint": {
     "order": 57,
     "type": "number",
-    "description": "本周目获得三个浑浊情感灵气的次数",
+    "description": "当日出现三团感情灵气全浑浊的次数",
     "count": 15,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "本周目获得三个浑浊情感灵气的次数。",
+    "detailedDescriptionMarkdown": "当日出现三团感情灵气全浑浊的次数。\n\n每次全浑浊时由`mp_0.ks`自增；每完成3名角色的连结、进入下一天时由`syoukan_init.ks`清零。后续台词和部分周目的特殊差分会读取它。",
     "category": "countFlag",
     "tags": [
+      "edit:caution",
+      "purpose:adjust-mp",
+      "scope:run",
+      "content:mp",
       "state:counter"
     ],
-    "detailedDescription": "<p>本周目获得三个浑浊情感灵气的次数。</p>"
+    "detailedDescription": "<p>当日出现三团感情灵气全浑浊的次数。</p>\n<p>每次全浑浊时由<code>mp_0.ks</code>自增；每完成3名角色的连结、进入下一天时由<code>syoukan_init.ks</code>清零。后续台词和部分周目的特殊差分会读取它。</p>\n"
   },
   "fue": {
     "order": 58,
     "type": "number",
-    "description": "魔笛道具使用计数",
+    "description": "本次召唤中是否已经使用过魔笛",
     "count": 13,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "魔笛道具使用计数。",
+    "detailedDescriptionMarkdown": "本次召唤中是否已经使用过魔笛。\n\n每次进入召唤界面时由`syoukan_init.ks`重置为`0`；使用魔笛后`syoukan.ks`将其设为`1`并增加MP，之后再吹不会增加MP。",
     "category": "countFlag",
     "tags": [
-      "state:counter"
+      "edit:caution",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:interaction",
+      "content:mp",
+      "state:triggered"
     ],
-    "detailedDescription": "<p>魔笛道具使用计数。</p>"
+    "detailedDescription": "<p>本次召唤中是否已经使用过魔笛。</p>\n<p>每次进入召唤界面时由<code>syoukan_init.ks</code>重置为<code>0</code>；使用魔笛后<code>syoukan.ks</code>将其设为<code>1</code>并增加MP，之后再吹不会增加MP。</p>\n"
   },
   "kansou1": {
     "order": 59,
     "type": "number",
-    "description": "第1回合邪眼探查次数",
+    "description": "第1回合的邪眼探查是否触发过对应反应（0/1）",
     "count": 63,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "第1回合邪眼探查次数。",
+    "detailedDescriptionMarkdown": "第1回合的邪眼探查是否触发过对应的特殊反应。\n\n`syoukan_init.ks`每次进入召唤界面时把三个`kansou`标记重置为`0`；剧情在触发对应反应时将该标记设为`1`，后续根据`1/0`切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见`f.zyagan_count`。",
     "category": "countFlag",
     "tags": [
-      "state:counter"
+      "edit:caution",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "state:triggered"
     ],
-    "detailedDescription": "<p>第1回合邪眼探查次数。</p>"
+    "detailedDescription": "<p>第1回合的邪眼探查是否触发过对应的特殊反应。</p>\n<p><code>syoukan_init.ks</code>每次进入召唤界面时把三个<code>kansou</code>标记重置为<code>0</code>；剧情在触发对应反应时将该标记设为<code>1</code>，后续根据<code>1/0</code>切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见<code>f.zyagan_count</code>。</p>\n"
   },
   "kansou2": {
     "order": 60,
     "type": "number",
-    "description": "第2回合邪眼探查次数",
+    "description": "第2回合的邪眼探查是否触发过对应反应（0/1）",
     "count": 35,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "第2回合邪眼探查次数.",
+    "detailedDescriptionMarkdown": "第2回合的邪眼探查是否触发过对应的特殊反应。\n\n`syoukan_init.ks`每次进入召唤界面时把三个`kansou`标记重置为`0`；剧情在触发对应反应时将该标记设为`1`，后续根据`1/0`切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见`f.zyagan_count`。",
     "category": "countFlag",
     "tags": [
-      "state:counter"
+      "edit:caution",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "state:triggered"
     ],
-    "detailedDescription": "<p>第2回合邪眼探查次数.</p>"
+    "detailedDescription": "<p>第2回合的邪眼探查是否触发过对应的特殊反应。</p>\n<p><code>syoukan_init.ks</code>每次进入召唤界面时把三个<code>kansou</code>标记重置为<code>0</code>；剧情在触发对应反应时将该标记设为<code>1</code>，后续根据<code>1/0</code>切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见<code>f.zyagan_count</code>。</p>\n"
   },
   "kansou3": {
     "order": 61,
     "type": "number",
-    "description": "第3回合邪眼探查次数",
+    "description": "第3回合的邪眼探查是否触发过对应反应（0/1）",
     "count": 27,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "第3回合邪眼探查次数.",
+    "detailedDescriptionMarkdown": "第3回合的邪眼探查是否触发过对应的特殊反应。\n\n`syoukan_init.ks`每次进入召唤界面时把三个`kansou`标记重置为`0`；剧情在触发对应反应时将该标记设为`1`，后续根据`1/0`切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见`f.zyagan_count`。",
     "category": "countFlag",
     "tags": [
-      "state:counter"
+      "edit:caution",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "state:triggered"
     ],
-    "detailedDescription": "<p>第3回合邪眼探查次数.</p>"
+    "detailedDescription": "<p>第3回合的邪眼探查是否触发过对应的特殊反应。</p>\n<p><code>syoukan_init.ks</code>每次进入召唤界面时把三个<code>kansou</code>标记重置为<code>0</code>；剧情在触发对应反应时将该标记设为<code>1</code>，后续根据<code>1/0</code>切换德比伦的台词。它记录的是“是否触发”，不是探查次数；真实次数见<code>f.zyagan_count</code>。</p>\n"
   },
   "correctAura": {
     "order": 62,
-    "type": "number",
-    "description": "本次连结选择正确获得鲜艳情感灵气的数量（0 - 3）",
+    "type": "array",
+    "description": "本次连结中三团感情灵气的正确标记列表",
     "count": 6,
     "riskLevel": "medium",
-    "detailedDescriptionMarkdown": "本次连结选择正确获得鲜艳情感灵气的数量（0 - 3）。",
+    "detailedDescriptionMarkdown": "记录本次连结中哪些感情灵气的显示是正确的：插件`aura_point.js`会在正确灵气的文件出现时，把对应编号位置记为`1`；`f.point`再统计其中`1`的数量。\n\n每次判定结束时由`kyushu.ks`清空为`[]`，它不是0–3的数量值。",
     "category": "countFlag",
     "tags": [
-      "state:counter"
+      "edit:derived",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
+      "content:judgment"
     ],
-    "detailedDescription": "<p>本次连结选择正确获得鲜艳情感灵气的数量（0 - 3）。</p>"
+    "detailedDescription": "<p>记录本次连结中哪些感情灵气的显示是正确的：插件<code>aura_point.js</code>会在正确灵气的文件出现时，把对应编号位置记为<code>1</code>；<code>f.point</code>再统计其中<code>1</code>的数量。</p>\n<p>每次判定结束时由<code>kyushu.ks</code>清空为<code>[]</code>，它不是0–3的数量值。</p>\n"
   },
   "zyagan_count_debi": {
     "order": 63,
@@ -769,6 +1040,10 @@
     "detailedDescriptionMarkdown": "后日谈中专门记录对德比伦的邪眼探查次数。",
     "category": "countFlag",
     "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
       "state:counter"
     ],
     "detailedDescription": "<p>后日谈中专门记录对德比伦的邪眼探查次数。</p>"
@@ -782,7 +1057,10 @@
     "detailedDescriptionMarkdown": "狂信徒线中取名阶段输入【贝尔芬格】的次数。",
     "category": "countFlag",
     "tags": [
+      "edit:safe",
       "purpose:unlock-fanatic",
+      "scope:run",
+      "content:player",
       "content:fanatic",
       "content:kill",
       "state:counter"
@@ -797,7 +1075,13 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "连结时的临时选项标记。",
     "category": "countFlag",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:player",
+      "content:character",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>连结时的临时选项标记。</p>"
   },
   "gauru": {
@@ -809,6 +1093,10 @@
     "detailedDescriptionMarkdown": "对加乌洛斯挑衅次数（1 - 10）。",
     "category": "countFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:character",
+      "content:interaction",
       "state:counter"
     ],
     "detailedDescription": "<p>对加乌洛斯挑衅次数（1 - 10）。</p>"
@@ -822,7 +1110,9 @@
     "detailedDescriptionMarkdown": "第1天库皮亚聊天的“初次自我介绍是否已播完”标志。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
       "purpose:skip-content",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -837,6 +1127,8 @@
     "detailedDescriptionMarkdown": "第二天摇铃召唤库皮亚的剧情分支标记。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -851,8 +1143,10 @@
     "detailedDescriptionMarkdown": "用于库皮亚Day 3谈话内容分支的变量。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
-      "state:triggered"
+      "state:selector"
     ],
     "detailedDescription": "<p>用于库皮亚Day 3谈话内容分支的变量。</p>"
   },
@@ -865,7 +1159,9 @@
     "detailedDescriptionMarkdown": "是否初次进入END10选择了【拒绝协助】。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:run",
       "content:character",
       "content:ending",
       "state:triggered"
@@ -880,7 +1176,13 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "控制库皮亚离场词的开关。",
     "category": "plotFlag",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:permanent",
+      "content:character",
+      "content:ending",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>控制库皮亚离场词的开关。</p>"
   },
   "kupya_hata": {
@@ -892,6 +1194,8 @@
     "detailedDescriptionMarkdown": "Day3最终阶段，库皮亚是否在先前循环使用过格子旗。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
       "content:character",
       "state:triggered"
     ],
@@ -905,7 +1209,13 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "取名阶段尝试注入HTML的次数。\n\n在连结嘎库时有一处差分。",
     "category": "plotFlag",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:player",
+      "content:character",
+      "state:counter"
+    ],
     "detailedDescription": "<p>取名阶段尝试注入HTML的次数。</p>\n<p>在连结嘎库时有一处差分。</p>"
   },
   "tutorialChara": {
@@ -917,6 +1227,9 @@
     "detailedDescriptionMarkdown": "本周目教程使用的角色，日文字符串。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
+      "content:character",
       "content:tutorial"
     ],
     "detailedDescription": "<p>本周目教程使用的角色，日文字符串。</p>"
@@ -930,7 +1243,9 @@
     "detailedDescriptionMarkdown": "教程是否完成。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
       "purpose:skip-content",
+      "scope:run",
       "content:tutorial",
       "state:triggered"
     ],
@@ -945,6 +1260,8 @@
     "detailedDescriptionMarkdown": "是否在连结佩恩第三回合选择了天使翅膀。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -959,6 +1276,8 @@
     "detailedDescriptionMarkdown": "连结廷格时，第二回合是否选【关于住在隔壁的大姐姐】。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -973,6 +1292,8 @@
     "detailedDescriptionMarkdown": "是否连结过杰科特。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -987,8 +1308,10 @@
     "detailedDescriptionMarkdown": "本周目是否连结过爱丽丝。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:character",
-      "state:triggered"
+      "state:selector"
     ],
     "detailedDescription": "<p>本周目是否连结过爱丽丝。</p>"
   },
@@ -1001,6 +1324,8 @@
     "detailedDescriptionMarkdown": "本周目连结拉匹斯时，第一回合是否交出德比伦。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1015,6 +1340,8 @@
     "detailedDescriptionMarkdown": "本周目连结拉匹斯的第二回合是否使用了【吹飞魔法】。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1029,6 +1356,8 @@
     "detailedDescriptionMarkdown": "是否完成连结拉匹斯。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1043,6 +1372,9 @@
     "detailedDescriptionMarkdown": "反抗拉匹斯次数。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
+      "content:character",
       "state:counter"
     ],
     "detailedDescription": "<p>反抗拉匹斯次数。</p>"
@@ -1056,6 +1388,8 @@
     "detailedDescriptionMarkdown": "是否连结过拉匹斯。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1070,6 +1404,9 @@
     "detailedDescriptionMarkdown": "当周目第一天夜晚是否偷到蓝莓派。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:character",
       "state:triggered"
     ],
     "detailedDescription": "<p>当周目第一天夜晚是否偷到蓝莓派。</p>"
@@ -1083,8 +1420,10 @@
     "detailedDescriptionMarkdown": "菲可多艾尔剧情标记（0 - 3）。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
-      "state:triggered"
+      "state:selector"
     ],
     "detailedDescription": "<p>菲可多艾尔剧情标记（0 - 3）。</p>"
   },
@@ -1097,6 +1436,9 @@
     "detailedDescriptionMarkdown": "是否拥有萨菲尔的签名。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
+      "content:character",
       "state:triggered"
     ],
     "detailedDescription": "<p>是否拥有萨菲尔的签名。</p>"
@@ -1110,6 +1452,8 @@
     "detailedDescriptionMarkdown": "玩家是否曾在玛尔斯面前迎接天使。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1124,6 +1468,8 @@
     "detailedDescriptionMarkdown": "本次通关是否连结过玛尔斯。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1138,6 +1484,8 @@
     "detailedDescriptionMarkdown": "本周目是否连结过玛尔斯。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1152,6 +1500,8 @@
     "detailedDescriptionMarkdown": "是否连结过奈泽尔。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1166,6 +1516,8 @@
     "detailedDescriptionMarkdown": "是否拥有露娜的金币。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1180,6 +1532,9 @@
     "detailedDescriptionMarkdown": "本周目连结风雅时，第一回合是否选择了【烟雾魔法】。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
+      "content:character",
       "state:triggered"
     ],
     "detailedDescription": "<p>本周目连结风雅时，第一回合是否选择了【烟雾魔法】。</p>"
@@ -1193,6 +1548,8 @@
     "detailedDescriptionMarkdown": "是否对风雅使用泳装魔法。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1207,6 +1564,8 @@
     "detailedDescriptionMarkdown": "是否与库皮亚聊天时触发过对话\"若咱再强大一些，或可将诸位更稳妥地引向幸福\"。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
       "content:character",
       "state:triggered"
     ],
@@ -1221,6 +1580,8 @@
     "detailedDescriptionMarkdown": "是否连结过柴西卡。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1235,6 +1596,8 @@
     "detailedDescriptionMarkdown": "连结柴西卡时，第三回合是否选【胯下的毛毛】。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1249,6 +1612,8 @@
     "detailedDescriptionMarkdown": "是否连结过玛奇。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1263,6 +1628,8 @@
     "detailedDescriptionMarkdown": "本周目是否连结过咪蒂尔。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1277,6 +1644,8 @@
     "detailedDescriptionMarkdown": "是否连结过柯妮。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1291,6 +1660,8 @@
     "detailedDescriptionMarkdown": "库皮亚多艾露是否见过咪蒂尔（即Day2是否未连结咪蒂尔）。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
       "content:character",
       "state:triggered"
     ],
@@ -1305,6 +1676,10 @@
     "detailedDescriptionMarkdown": "玩家魔眼觉醒标记。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:permanent",
+      "content:character",
+      "content:judgment",
       "state:triggered"
     ],
     "detailedDescription": "<p>玩家魔眼觉醒标记。</p>"
@@ -1318,6 +1693,10 @@
     "detailedDescriptionMarkdown": "本次连结是否使用了格子旗。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:interaction",
       "state:triggered"
     ],
     "detailedDescription": "<p>本次连结是否使用了格子旗。</p>"
@@ -1331,8 +1710,11 @@
     "detailedDescriptionMarkdown": "用于END 22小剧场差分的临时标记，下面展示结局界面的不同提示\n\n1: \"这帮蠢到家的杂鱼下级恶魔……就因为这样我才讨厌他们啊！\"\n\n2: \"也没必要一口气全宰掉吧……可恶……\"\n\n3: \"都怪那些杂鱼恶魔要黏上来啊！\"\n\n4: \"瞧他那火气，根本没必要用挑衅魔法的吧……\"。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:ending",
-      "content:omake"
+      "content:omake",
+      "state:selector"
     ],
     "detailedDescription": "<p>用于END 22小剧场差分的临时标记，下面展示结局界面的不同提示</p>\n<p>1: &quot;这帮蠢到家的杂鱼下级恶魔……就因为这样我才讨厌他们啊！&quot;</p>\n<p>2: &quot;也没必要一口气全宰掉吧……可恶……&quot;</p>\n<p>3: &quot;都怪那些杂鱼恶魔要黏上来啊！&quot;</p>\n<p>4: &quot;瞧他那火气，根本没必要用挑衅魔法的吧……&quot;。</p>"
   },
@@ -1344,7 +1726,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "连结朱艾莉萍克第三回合的选择\n（1 = 点头；2 = 沉默）。",
     "category": "plotFlag",
-    "tags": [],
+    "tags": [
+      "edit:caution",
+      "scope:run",
+      "content:character",
+      "state:selector"
+    ],
     "detailedDescription": "<p>连结朱艾莉萍克第三回合的选择\n（1 = 点头；2 = 沉默）。</p>"
   },
   "mp0_jewelry": {
@@ -1356,7 +1743,10 @@
     "detailedDescriptionMarkdown": "连结朱艾莉萍克时满足END16条件，且第三回合选择了【……】。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
       "purpose:unlock-ending",
+      "scope:run",
+      "content:character",
       "content:ending",
       "state:triggered"
     ],
@@ -1371,8 +1761,10 @@
     "detailedDescriptionMarkdown": "本周目是否召唤过拉倪亚。",
     "category": "plotFlag",
     "tags": [
+      "edit:safe",
+      "scope:run",
       "content:character",
-      "state:triggered"
+      "state:counter"
     ],
     "detailedDescription": "<p>本周目是否召唤过拉倪亚。</p>"
   },
@@ -1385,6 +1777,10 @@
     "detailedDescriptionMarkdown": "上一循环是否在Day3夜晚对德比伦使用过魔眼探查。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
+      "content:character",
+      "content:judgment",
       "content:loop",
       "state:triggered"
     ],
@@ -1399,6 +1795,11 @@
     "detailedDescriptionMarkdown": "是否在Day3夜晚对德比伦使用过魔眼探查。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:permanent",
+      "content:character",
+      "content:judgment",
+      "content:loop",
       "state:triggered"
     ],
     "detailedDescription": "<p>是否在Day3夜晚对德比伦使用过魔眼探查。</p>"
@@ -1412,6 +1813,11 @@
     "detailedDescriptionMarkdown": "是否在第一周目就唤出德比伦的真名。",
     "category": "plotFlag",
     "tags": [
+      "edit:unsafe",
+      "purpose:unlock-ending",
+      "scope:permanent",
+      "content:character",
+      "content:ending",
       "state:triggered"
     ],
     "detailedDescription": "<p>是否在第一周目就唤出德比伦的真名。</p>"
@@ -1425,6 +1831,11 @@
     "detailedDescriptionMarkdown": "是否已唤出德比伦的真名。",
     "category": "plotFlag",
     "tags": [
+      "edit:unsafe",
+      "purpose:unlock-ending",
+      "scope:permanent",
+      "content:character",
+      "content:ending",
       "state:triggered"
     ],
     "detailedDescription": "<p>是否已唤出德比伦的真名。</p>"
@@ -1438,7 +1849,10 @@
     "detailedDescriptionMarkdown": "狂信徒线第三天是否将穆穆吓跑。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
       "purpose:unlock-fanatic",
+      "scope:run",
+      "content:character",
       "content:fanatic",
       "content:kill",
       "state:triggered"
@@ -1454,7 +1868,10 @@
     "detailedDescriptionMarkdown": "狂信徒线中，是否连结过拉倪亚。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
       "purpose:unlock-fanatic",
+      "scope:run",
+      "content:character",
       "content:fanatic",
       "content:kill",
       "state:triggered"
@@ -1469,7 +1886,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "临时保存第二次邪眼探查的跳转目标。",
     "category": "plotFlag",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:judgment",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>临时保存第二次邪眼探查的跳转目标。</p>"
   },
   "amoribon": {
@@ -1481,6 +1903,8 @@
     "detailedDescriptionMarkdown": "后日谈连结阿莫阿莫时，是否已经得知咒语。",
     "category": "plotFlag",
     "tags": [
+      "edit:caution",
+      "scope:run",
       "content:character",
       "state:triggered"
     ],
@@ -1495,6 +1919,8 @@
     "detailedDescriptionMarkdown": "本周目连结加乌洛斯时，第一回合选择了拒绝。",
     "category": "temporary",
     "tags": [
+      "edit:caution",
+      "scope:temp",
       "content:character",
       "state:triggered"
     ],
@@ -1509,6 +1935,8 @@
     "detailedDescriptionMarkdown": "连结艾伦时是否触摸了【😋】。",
     "category": "temporary",
     "tags": [
+      "edit:caution",
+      "scope:temp",
       "content:character",
       "state:triggered"
     ],
@@ -1523,9 +1951,12 @@
     "detailedDescriptionMarkdown": "连结莉莉卡（教程）的临时标记。",
     "category": "temporary",
     "tags": [
+      "edit:safe",
       "purpose:skip-content",
+      "scope:run",
+      "content:character",
       "content:tutorial",
-      "state:triggered"
+      "state:selector"
     ],
     "detailedDescription": "<p>连结莉莉卡（教程）的临时标记。</p>"
   },
@@ -1537,7 +1968,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "连结风雅或唤出真名时产生的临时随机数。",
     "category": "temporary",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:ui"
+    ],
     "detailedDescription": "<p>连结风雅或唤出真名时产生的临时随机数。</p>"
   },
   "zyagan_focus": {
@@ -1548,7 +1984,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "本次邪眼探查锁定的目标角色名，日文字符串。",
     "category": "temporary",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:judgment"
+    ],
     "detailedDescription": "<p>本次邪眼探查锁定的目标角色名，日文字符串。</p>"
   },
   "muumuuZyagan": {
@@ -1559,7 +2000,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "本次连结穆穆时，是否已经开过一次邪眼。",
     "category": "temporary",
-    "tags": [],
+    "tags": [
+      "edit:caution",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "state:triggered"
+    ],
     "detailedDescription": "<p>本次连结穆穆时，是否已经开过一次邪眼。</p>"
   },
   "player_me": {
@@ -1570,7 +2017,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "加乌洛斯处魔眼视觉效果的临时变量。",
     "category": "temporary",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:judgment",
+      "content:ui"
+    ],
     "detailedDescription": "<p>加乌洛斯处魔眼视觉效果的临时变量。</p>"
   },
   "zyaganForNeodebi": {
@@ -1582,6 +2034,11 @@
     "detailedDescriptionMarkdown": "对NEO德比伦的邪眼探查标记，用于避免切换决战BGM。",
     "category": "temporary",
     "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "content:ending",
       "state:triggered"
     ],
     "detailedDescription": "<p>对NEO德比伦的邪眼探查标记，用于避免切换决战BGM。</p>"
@@ -1595,7 +2052,11 @@
     "detailedDescriptionMarkdown": "连结艾伦时，第一回合的邪眼探查是否已读的临时标记。",
     "category": "temporary",
     "tags": [
+      "edit:caution",
       "purpose:skip-content",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
       "state:triggered"
     ],
     "detailedDescription": "<p>连结艾伦时，第一回合的邪眼探查是否已读的临时标记。</p>"
@@ -1608,7 +2069,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "玛奇随机采访的目标，影响连结玛奇的对话。日文字符串。",
     "category": "temporary",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:character",
+      "content:photo"
+    ],
     "detailedDescription": "<p>玛奇随机采访的目标，影响连结玛奇的对话。日文字符串。</p>"
   },
   "mp": {
@@ -1619,7 +2085,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "当日或当前阶段积累的魔力量；会按比例绘制 MP UI，并在日终结算中决定成功/失败档位。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "purpose:adjust-mp",
+      "scope:run",
+      "content:mp"
+    ],
     "detailedDescription": "<p>当日或当前阶段积累的魔力量；会按比例绘制 MP UI，并在日终结算中决定成功/失败档位。</p>"
   },
   "mp_check_pass": {
@@ -1630,7 +2101,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "邪眼探查前的 MP 检查临时结果；为真时允许继续探查，为假时通常停在 MP 不足提示。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:mp",
+      "content:judgment"
+    ],
     "detailedDescription": "<p>邪眼探查前的 MP 检查临时结果；为真时允许继续探查，为假时通常停在 MP 不足提示。</p>"
   },
   "judge": {
@@ -1641,7 +2117,14 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "本次魔力吸取判定结果（perfect / good / bad）。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
+      "content:judgment",
+      "state:selector"
+    ],
     "detailedDescription": "<p>本次魔力吸取判定结果（perfect / good / bad）。</p>"
   },
   "zyagan_count": {
@@ -1653,6 +2136,10 @@
     "detailedDescriptionMarkdown": "邪眼探查次数，每次连结归零。",
     "category": "internal",
     "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
       "state:counter"
     ],
     "detailedDescription": "<p>邪眼探查次数，每次连结归零。</p>"
@@ -1665,7 +2152,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "邪眼/魔眼探查的边框范围。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:mp",
+      "content:judgment"
+    ],
     "detailedDescription": "<p>邪眼/魔眼探查的边框范围。</p>"
   },
   "mp_max": {
@@ -1676,7 +2168,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "最大MP值，用于渲染右侧的MP条。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp"
+    ],
     "detailedDescription": "<p>最大MP值，用于渲染右侧的MP条。</p>"
   },
   "totalMP": {
@@ -1688,6 +2185,10 @@
     "detailedDescriptionMarkdown": "累计MP，用于换算NEO点击次数。",
     "category": "internal",
     "tags": [
+      "edit:safe",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
       "state:counter"
     ],
     "detailedDescription": "<p>累计MP，用于换算NEO点击次数。</p>"
@@ -1701,6 +2202,11 @@
     "detailedDescriptionMarkdown": "决战NEO德比伦的剩余点击次数。",
     "category": "internal",
     "tags": [
+      "edit:derived",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
+      "content:neovalue",
       "state:counter"
     ],
     "detailedDescription": "<p>决战NEO德比伦的剩余点击次数。</p>"
@@ -1713,7 +2219,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "决战NEO德比伦时，需要的最大点击次数。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "purpose:adjust-mp",
+      "scope:temp",
+      "content:mp",
+      "content:neovalue"
+    ],
     "detailedDescription": "<p>决战NEO德比伦时，需要的最大点击次数。</p>"
   },
   "omake": {
@@ -1725,6 +2237,9 @@
     "detailedDescriptionMarkdown": "当前小剧场序号。",
     "category": "internal",
     "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ending",
       "content:omake"
     ],
     "detailedDescription": "<p>当前小剧场序号。</p>"
@@ -1738,7 +2253,10 @@
     "detailedDescriptionMarkdown": "是否播放END33的特殊结局音效。\n\n在进入结局界面时被覆写，修改一般不生效。",
     "category": "internal",
     "tags": [
-      "content:ending"
+      "edit:derived",
+      "scope:temp",
+      "content:ending",
+      "content:audio"
     ],
     "detailedDescription": "<p>是否播放END33的特殊结局音效。</p>\n<p>在进入结局界面时被覆写，修改一般不生效。</p>"
   },
@@ -1750,7 +2268,13 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "吸取魔力动画结束后，是否切换德比伦表情的开关。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
+      "content:ui"
+    ],
     "detailedDescription": "<p>吸取魔力动画结束后，是否切换德比伦表情的开关。</p>"
   },
   "gakuInput": {
@@ -1761,7 +2285,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "连结嘎库时输入的内容。",
     "category": "internal",
-    "tags": [],
+    "tags": [
+      "edit:safe",
+      "scope:temp",
+      "content:player",
+      "content:character"
+    ],
     "detailedDescription": "<p>连结嘎库时输入的内容。</p>"
   },
   "timerId": {
@@ -1772,7 +2301,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "眠眠倒计时、时间限制等定时器句柄。错误修改或重复赋值可能造成计时器无法触发或重复触发。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>眠眠倒计时、时间限制等定时器句柄。错误修改或重复赋值可能造成计时器无法触发或重复触发。</p>"
   },
   "autoSave": {
@@ -1783,7 +2317,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "是否允许自动存档。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:unsafe",
+      "purpose:manage-save",
+      "scope:temp",
+      "content:save"
+    ],
     "detailedDescription": "<p>是否允许自动存档。</p>"
   },
   "forceMessage2": {
@@ -1794,7 +2333,11 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "是否强制显示message2图层。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui"
+    ],
     "detailedDescription": "<p>是否强制显示message2图层。</p>"
   },
   "show_menu_ng": {
@@ -1805,7 +2348,11 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "禁用菜单与拍照按钮。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui"
+    ],
     "detailedDescription": "<p>禁用菜单与拍照按钮。</p>"
   },
   "suisyouTarget": {
@@ -1816,7 +2363,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "水晶球点击后的跳转目标标签。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:ui"
+    ],
     "detailedDescription": "<p>水晶球点击后的跳转目标标签。</p>"
   },
   "backStorage": {
@@ -1827,7 +2379,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "临时变量，记录从哪个场景进入的收藏室。确保进度不丢失。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>临时变量，记录从哪个场景进入的收藏室。确保进度不丢失。</p>"
   },
   "configFromTitle": {
@@ -1838,7 +2395,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "记录设置界面是否由标题画面进入。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:settings",
+      "content:ui"
+    ],
     "detailedDescription": "<p>记录设置界面是否由标题画面进入。</p>"
   },
   "_waapi_bgm": {
@@ -1849,7 +2411,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "WAAPI 插件的 BGM 音频上下文句柄。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:audio",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>WAAPI 插件的 BGM 音频上下文句柄。</p>"
   },
   "_waapi_se": {
@@ -1860,7 +2427,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "WAAPI 插件的 SE 音频上下文句柄。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:audio",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>WAAPI 插件的 SE 音频上下文句柄。</p>"
   },
   "backFromConfig": {
@@ -1872,7 +2444,10 @@
     "detailedDescriptionMarkdown": "进入特定场景时，标记是否从设置界面返回。",
     "category": "system",
     "tags": [
-      "state:triggered"
+      "edit:derived",
+      "scope:temp",
+      "content:settings",
+      "content:ui"
     ],
     "detailedDescription": "<p>进入特定场景时，标记是否从设置界面返回。</p>"
   },
@@ -1884,7 +2459,13 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "从设置界面返回的目标场景。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:settings",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>从设置界面返回的目标场景。</p>"
   },
   "nemumiInterval": {
@@ -1895,7 +2476,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "德比伦睡着的定时间隔。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:interaction"
+    ],
     "detailedDescription": "<p>德比伦睡着的定时间隔。</p>"
   },
   "_tap_effect": {
@@ -1906,7 +2492,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "点击特效插件的开关\n实际很可能为无效变量残留。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:unknown",
+      "scope:temp",
+      "content:ui",
+      "content:unknown"
+    ],
     "detailedDescription": "<p>点击特效插件的开关\n实际很可能为无效变量残留。</p>"
   },
   "backTarget": {
@@ -1917,7 +2508,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "返回场景附带的标签。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>返回场景附带的标签。</p>"
   },
   "backToScenario": {
@@ -1929,7 +2525,10 @@
     "detailedDescriptionMarkdown": "是否刚刚从剧情拍照/贴纸场景返回到主场景\n用于莉莉卡教程的一些差分判断。",
     "category": "system",
     "tags": [
+      "edit:derived",
+      "scope:temp",
       "content:photo",
+      "content:tutorial",
       "content:sticker"
     ],
     "detailedDescription": "<p>是否刚刚从剧情拍照/贴纸场景返回到主场景\n用于莉莉卡教程的一些差分判断。</p>"
@@ -1942,7 +2541,11 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "图片文件参数。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui"
+    ],
     "detailedDescription": "<p>图片文件参数。</p>"
   },
   "graphic2": {
@@ -1953,7 +2556,11 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "图片文件参数。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui"
+    ],
     "detailedDescription": "<p>图片文件参数。</p>"
   },
   "live2d_models": {
@@ -1964,7 +2571,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "已加载的 Live2D 模型列表\n疑似残留变量，但不建议随意修改。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>已加载的 Live2D 模型列表\n疑似残留变量，但不建议随意修改。</p>"
   },
   "guardSteamSs": {
@@ -1975,7 +2587,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "Steam截图防护开关。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>Steam截图防护开关。</p>"
   },
   "hidemessageEnable": {
@@ -1986,7 +2603,12 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "当前消息层是否隐藏。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>当前消息层是否隐藏。</p>"
   },
   "resumeToSyoukan": {
@@ -1998,7 +2620,10 @@
     "detailedDescriptionMarkdown": "标记从菜单返回时，是否回到召唤界面。",
     "category": "system",
     "tags": [
-      "state:triggered"
+      "edit:derived",
+      "scope:temp",
+      "content:ui",
+      "content:runtime"
     ],
     "detailedDescription": "<p>标记从菜单返回时，是否回到召唤界面。</p>"
   },
@@ -2010,7 +2635,14 @@
     "riskLevel": "high",
     "detailedDescriptionMarkdown": "禁止存档开关。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:unsafe",
+      "purpose:fix-save",
+      "purpose:manage-save",
+      "scope:run",
+      "content:kill",
+      "content:save"
+    ],
     "detailedDescription": "<p>禁止存档开关。</p>"
   },
   "AudioMetadata": {
@@ -2021,7 +2653,12 @@
     "riskLevel": "critical",
     "detailedDescriptionMarkdown": "音频元数据缓存（waapi 插件用）。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:audio",
+      "content:runtime"
+    ],
     "detailedDescription": "<p>音频元数据缓存（waapi 插件用）。</p>"
   },
   "kPrefix": {
@@ -2032,7 +2669,12 @@
     "riskLevel": "medium",
     "detailedDescriptionMarkdown": "常规/狂信贴图区分的资源路径前缀。",
     "category": "system",
-    "tags": [],
+    "tags": [
+      "edit:derived",
+      "scope:temp",
+      "content:character",
+      "content:ui"
+    ],
     "detailedDescription": "<p>常规/狂信贴图区分的资源路径前缀。</p>"
   },
   "kupya_daten": {
@@ -2043,7 +2685,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "与系统变量`sf.kupya_daten`名称相似。\n\n当前只确认它被用于库皮亚堕天相关剧情分支，但本字段`f.kupya_daten`与系统变量的作用域不同，且未在游戏中找到赋值位置，仅在进入END 36处发现一处读取。实际是否会生效尚不明确。",
     "category": "unknown",
-    "tags": [],
+    "tags": [
+      "edit:unknown",
+      "scope:run",
+      "content:character",
+      "content:unknown"
+    ],
     "detailedDescription": "<p>与系统变量<code>sf.kupya_daten</code>名称相似。</p>\n<p>当前只确认它被用于库皮亚堕天相关剧情分支，但本字段<code>f.kupya_daten</code>与系统变量的作用域不同，且未在游戏中找到赋值位置，仅在进入END 36处发现一处读取。实际是否会生效尚不明确。</p>"
   },
   "futanari": {
@@ -2054,7 +2701,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "该变量被发现于存档文件，但并未在游戏工程中找到。疑似`f.hutanari`的残留变量。",
     "category": "unknown",
-    "tags": [],
+    "tags": [
+      "edit:unknown",
+      "scope:run",
+      "content:player",
+      "content:unknown"
+    ],
     "detailedDescription": "<p>该变量被发现于存档文件，但并未在游戏工程中找到。疑似<code>f.hutanari</code>的残留变量。</p>"
   },
   "zyagan2_search": {
@@ -2065,7 +2717,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "该变量目前只确认会在召唤流程初始化为 0，未发现后续剧情读取，具体用途不明，可能是遗留的邪眼探查标记。",
     "category": "unknown",
-    "tags": [],
+    "tags": [
+      "edit:unknown",
+      "scope:temp",
+      "content:judgment",
+      "content:unknown"
+    ],
     "detailedDescription": "<p>该变量目前只确认会在召唤流程初始化为 0，未发现后续剧情读取，具体用途不明，可能是遗留的邪眼探查标记。</p>"
   },
   "zyagan3_search": {
@@ -2076,7 +2733,12 @@
     "riskLevel": "low",
     "detailedDescriptionMarkdown": "该变量目前只确认会在召唤流程初始化为 0，未发现后续剧情读取，具体用途不明，可能是遗留的邪眼探查标记。",
     "category": "unknown",
-    "tags": [],
+    "tags": [
+      "edit:unknown",
+      "scope:temp",
+      "content:judgment",
+      "content:unknown"
+    ],
     "detailedDescription": "<p>该变量目前只确认会在召唤流程初始化为 0，未发现后续剧情读取，具体用途不明，可能是遗留的邪眼探查标记。</p>"
   },
   "zyagan_done": {
@@ -2088,7 +2750,10 @@
     "detailedDescriptionMarkdown": "用于记录艾伦的邪眼对话是否已完成；相关对话结束后会设为已完成。目前没有发现其他逻辑读取它，实际作用尚不明确。",
     "category": "unknown",
     "tags": [
-      "purpose:skip-content",
+      "edit:unknown",
+      "scope:temp",
+      "content:character",
+      "content:judgment",
       "state:triggered"
     ],
     "detailedDescription": "<p>用于记录艾伦的邪眼对话是否已完成；相关对话结束后会设为已完成。目前没有发现其他逻辑读取它，实际作用尚不明确。</p>"

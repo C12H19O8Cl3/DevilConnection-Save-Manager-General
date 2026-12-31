@@ -1,4 +1,4 @@
-import VConsole from 'vconsole'
+// import VConsole from 'vconsole'
 import { createApp } from 'vue'
 
 import App from '../App.vue'
@@ -10,6 +10,7 @@ import '../css/styles-message.css';
 import '../css/styles-file-dropzone.css';
 import '../css/styles-vue-animation.css';
 import '../css/styles-home.css';
+import '../css/styles-sf.css';
 import '../css/styles-tyrano-sav.css';
 import '../css/styles-editor-documents.css';
 

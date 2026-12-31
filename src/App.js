@@ -27,6 +27,7 @@ const MESSAGE_TYPES = ['success', 'fail', 'info'];
 const MESSAGE_DEFAULT_DURATION = 3000;
 const MESSAGE_MAX_COUNT = 5;
 const WELCOME_DISMISSED_KEY = 'devilConnectionSaveManager.welcomeDismissed';
+const RISK_ORDER = ['low', 'medium', 'high', 'critical'];
 
 /** 等待用户在冲突弹窗中确认的变量保存请求 */
 let pendingVariableSave = null;
@@ -237,6 +238,36 @@ export default {
     },
     fCategories() {
       return [...new Set(Object.values(this.info.fInfo).map(variable => variable.category))];
+    },
+    filteredSFCategories() {
+      return this.sfCategories.filter(category => this.getSortedSFKeys(category).length > 0);
+    },
+    filteredFCategories() {
+      return this.fCategories.filter(category => this.getSortedFKeys(category).length > 0);
+    },
+    /**
+     * `edit:safe|caution => safe和caution都搜`
+     */
+    searchKeys() {
+      const raw = this.stat.searchContent.trim();
+      const texts = [];
+      const tags = {};
+      if (raw === '') return { texts, tags };
+      for (const token of raw.split(/\s+/)) {
+        const colonIndex = token.indexOf(':');
+        if (colonIndex <= 0) {
+          texts.push(token);
+          continue;
+        }
+        const tagKey = token.slice(0, colonIndex);
+        const tagValues = token.slice(colonIndex + 1).split('|').filter(Boolean);
+        if (!tagValues.length) continue;
+        if (!tags[tagKey]) tags[tagKey] = [];
+        for (const value of tagValues) {
+          if (!tags[tagKey].includes(value)) tags[tagKey].push(value);
+        }
+      }
+      return { texts, tags };
     },
     fSaveObjects() {
       return this.stat.savObjects['DevilConnection_tyrano_data.sav']?.data;
@@ -450,28 +481,59 @@ export default {
       );
     },
     getSortedSFKeys(category) {
-      return this.getSortedVariableKeys(this.info.sfInfo, category);
+      return this.sortAndFilter(this.info.sfInfo, category);
     },
     getSortedFKeys(category) {
-      return this.getSortedVariableKeys(this.info.fInfo, category);
+      return this.sortAndFilter(this.info.fInfo, category);
     },
-    getSortedVariableKeys(variables, category) {
-      const keys = Object.keys(variables)
-        .filter(key => variables[key].category === category);
+    sortAndFilter(variables, category) {
+      const { texts = [], tags = {} } = this.searchKeys ?? {};
+      const textQueries = texts.map(text => text.toLowerCase());
+      const tagQueries = Object.entries(tags).filter(([, values]) => values.length > 0);
+
+      const keys = Object.keys(variables).filter(key => {
+        const variable = variables[key];
+        if (variable.category !== category) return false;
+        if (!textQueries.length && !tagQueries.length) return true;
+        if (!textQueries.every(text =>  
+          key.toLowerCase().includes(text) ||
+          String(variables[key]?.description).toLowerCase().includes(text) ||
+          String(variables[key]?.detailedDescription).toLowerCase().includes(text)
+        )) return false;
+
+        const variableTags = Array.isArray(variable.tags) ? variable.tags : [];
+        return tagQueries.every(([tagKey, tagValues]) =>
+          variableTags.some(varTag => {
+            const colonIndex = varTag.indexOf(':');
+            if (colonIndex <= 0) return false;
+            return varTag.slice(0, colonIndex) === tagKey &&
+              tagValues.includes(varTag.slice(colonIndex + 1));
+          })
+        );
+      });
 
       if (this.stat.sortKey === 'alphabetical') {
         return keys.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
       }
       if (this.stat.sortKey === 'riskLevel') {
+        const riskRank = riskLevel => {
+          const index = RISK_ORDER.indexOf(riskLevel);
+          return index === -1 ? RISK_ORDER.length : index;
+        };
         return keys.sort((a, b) =>
-          riskOrder.indexOf(variables[a].riskLevel) - riskOrder.indexOf(variables[b].riskLevel)
+          riskRank(variables[a].riskLevel) - riskRank(variables[b].riskLevel)
         );
       }
 
-      if (keys.every(key => Number.isFinite(variables[key].order))) {
-        return keys.sort((a, b) => variables[a].order - variables[b].order);
-      }
-      return keys;
+      return keys.sort((a, b) => {
+        const orderA = variables[a].order;
+        const orderB = variables[b].order;
+        const aFinite = Number.isFinite(orderA);
+        const bFinite = Number.isFinite(orderB);
+        if (aFinite && bFinite) return orderA - orderB;
+        if (aFinite !== bFinite) return aFinite ? -1 : 1;
+        return 0;
+      });
     },
     getValueDisplay,
     openSFEditPanel(name) {

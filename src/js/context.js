@@ -109,6 +109,7 @@ export const PHOTO_PAGE_SIZE = 12;
 export const stat = Vue.reactive({
   fileLoaded: false,
   fsAvailable: Boolean(window.FSA2FS),
+  searchContent: '',
   currentPage: null,
   currentFNo: 1,
   _safeCurrentFPage: 1,

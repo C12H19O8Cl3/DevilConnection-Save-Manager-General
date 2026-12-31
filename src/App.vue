@@ -380,15 +380,30 @@ export default App;
 
       <!-- SF变量页面 -->
       <div class="main-content" v-else-if="stat.currentPage === 'sf'" key="sf">
-        <details v-for="category in sfCategories" open>
+        <div id="var-search-bar">
+          <input 
+            id="var-search-input" 
+            class="input-var" 
+            v-model="stat.searchContent" 
+            placeholder="搜索……"
+          >
+          <!--div>{{ JSON.stringify(searchKeys) }}</div-->
+        </div>
+        <details v-for="category in filteredSFCategories" :key="`sf-category.${category}`" open>
           <summary>{{ info.categoryCN[category] }}</summary>
           <div class="var-grid main-content">
             <div v-if="!sf" class="var-description">未找到全局系统变量存档，请确认 ZIP 中包含 DevilConnection_sf.sav。</div>
             <template v-else>
-              <div v-for="key in getSortedSFKeys(category)" :key="`sf.${key}`" class="var-panel monospc"
-                :class="`var-panel-${info.sfInfo[key].riskLevel}`" role="button" tabindex="0"
-                @click="openSFEditPanel(key)" @keydown.enter="openSFEditPanel(key)"
-                @keydown.space.prevent="openSFEditPanel(key)">
+              <div 
+                v-for="key in getSortedSFKeys(category)" 
+                :key="`sf.${key}`" class="var-panel monospc"
+                :class="`var-panel-${info.sfInfo[key].riskLevel}`" 
+                role="button" 
+                tabindex="0"
+                @click="openSFEditPanel(key)" 
+                @keydown.enter="openSFEditPanel(key)"
+                @keydown.space.prevent="openSFEditPanel(key)"
+              >
                 <div class="var-panel-head">
                   <div class="var-title var-name">{{ key }}</div>
                   <div class="var-type">{{ info.typeCN[info.sfInfo[key].type] ?? '未知类型' }}</div>
@@ -454,7 +469,13 @@ export default App;
       <div id="grid-f" class="main-content" v-else-if="stat.currentPage === 'f'" key="f">
         <div v-if="!editingF" class="var-description">未找到当前存档的 F 变量，请先选择一个有效存档。</div>
         <template v-else>
-          <details v-for="category in fCategories" :key="`f-category.${category}`" open>
+          <input 
+            id="var-search-input" 
+            class="input-var" 
+            v-model="stat.searchContent" 
+            placeholder="搜索……"
+          >
+          <details v-for="category in filteredFCategories" :key="`f-category.${category}`" open>
             <summary>{{ info.categoryCN[category] ?? category }}</summary>
             <div class="var-grid main-content">
               <div v-for="key in getSortedFKeys(category)" :key="`f.${key}`" class="var-panel monospc"
