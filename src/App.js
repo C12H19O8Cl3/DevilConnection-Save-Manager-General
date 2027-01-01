@@ -6,7 +6,6 @@ import {
   PAGE_ORDER,
   PHOTO_PAGE_SIZE,
   resPaths,
-  documentSources,
   stat,
   info,
   errorDialog,
@@ -22,6 +21,11 @@ import {
   decodeSaveData,
   encodeSaveData,
 } from './js/save-file.js';
+import {
+  USAGE_DOCUMENT_PATH,
+  fetchDocumentList,
+  fetchDocumentMarkdown,
+} from './js/documents.js';
 
 const MESSAGE_TYPES = ['success', 'fail', 'info'];
 const MESSAGE_DEFAULT_DURATION = 3000;
@@ -36,13 +40,17 @@ function getErrorMessage(error) {
   return error instanceof Error ? error.message : String(error);
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[char]);
+}
+
 export default {
-  props: {
-    documentList: {
-      type: Array,
-      default: () => []
-    }
-  },
   data() {
     return {
       stat: stat,
@@ -101,11 +109,16 @@ export default {
         total: 0
       },
       documents: {
-        items: this.documentList,
+        items: [],
+        listLoaded: false,
+        listLoading: false,
+        listError: '',
         selectedPath: '',
+        loading: false,
         renderedContent: '',
         error: ''
       },
+      documentRequestId: 0,
       pageTransitionName: 'page-forward'
     };
   },
@@ -125,8 +138,8 @@ export default {
       const from = PAGE_ORDER.indexOf(prev);
       const to = PAGE_ORDER.indexOf(next);
       this.pageTransitionName = to < from ? 'page-backward' : 'page-forward';
-      if (next === 'editor-documents' && !this.documents.selectedPath && this.documents.items.length) {
-        this.openDocument(this.documents.items[0]);
+      if (next === 'editor-documents') {
+        this.loadDocumentList();
       }
     },
     'sfEditor.open'(open) {
@@ -473,12 +486,21 @@ export default {
       }
       this.welcomeDialog.open = false;
     },
-    openTutorialFromWelcome() {
+    async openTutorialFromWelcome() {
       this.dismissWelcome();
-      this.showHtmlDialog(
-        `<div class="documents-markdown">${Markdown.render(documentSources['usage.md'])}</div>`,
-        '使用教程'
-      );
+      try {
+        const markdown = await fetchDocumentMarkdown(USAGE_DOCUMENT_PATH);
+        this.showHtmlDialog(
+          `<div class="documents-markdown">${Markdown.render(markdown)}</div>`,
+          '使用教程'
+        );
+      } catch (error) {
+        this.showHtmlDialog(
+          `<p class="documents-error" role="alert">教程加载失败：${escapeHtml(getErrorMessage(error))}</p>
+           <p>请检查网络连接后重试，或关闭弹窗后从「文档」页面重新打开。</p>`,
+          '使用教程'
+        );
+      }
     },
     getSortedSFKeys(category) {
       return this.sortAndFilter(this.info.sfInfo, category);
@@ -872,21 +894,49 @@ export default {
       result.date = fSaveObject.save_date;
       return result;
     },
-    openDocument(item) {
-      if (this.documents.selectedPath === item.path && this.documents.renderedContent) {
+    async loadDocumentList() {
+      if (this.documents.listLoading) return;
+      if (this.documents.listLoaded) {
+        if (!this.documents.selectedPath && this.documents.items.length) {
+          await this.openDocument(this.documents.items[0]);
+        }
         return;
       }
 
+      this.documents.listLoading = true;
+      this.documents.listError = '';
+      try {
+        const items = await fetchDocumentList();
+        this.documents.items = items;
+        this.documents.listLoaded = true;
+        if (this.stat.currentPage === 'editor-documents' && !this.documents.selectedPath && items.length) {
+          await this.openDocument(items[0]);
+        }
+      } catch (error) {
+        this.documents.listError = `文档列表加载失败：${getErrorMessage(error)}（请检查网络后重新进入文档页）`;
+      } finally {
+        this.documents.listLoading = false;
+      }
+    },
+    async openDocument(item) {
+      const requestId = ++this.documentRequestId;
       this.documents.selectedPath = item.path;
+      this.documents.loading = true;
       this.documents.renderedContent = '';
       this.documents.error = '';
 
-      const markdown = documentSources[item.path];
-      if (markdown === undefined) {
-        this.documents.error = `文档加载失败：未知文档 ${item.path}`;
-        return;
+      try {
+        const markdown = await fetchDocumentMarkdown(item.path);
+        if (requestId !== this.documentRequestId) return;
+        this.documents.renderedContent = Markdown.render(markdown);
+      } catch (error) {
+        if (requestId !== this.documentRequestId) return;
+        this.documents.error = `文档加载失败：${getErrorMessage(error)}`;
+      } finally {
+        if (requestId === this.documentRequestId) {
+          this.documents.loading = false;
+        }
       }
-      this.documents.renderedContent = Markdown.render(markdown);
     },
     exportSave() {
       this.zipExport.stage = 'confirm';

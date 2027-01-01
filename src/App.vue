@@ -503,12 +503,18 @@ export default App;
             :class="{ 'is-active': documents.selectedPath === item.path }"
             :aria-current="documents.selectedPath === item.path ? 'page' : null" type="button"
             @click="openDocument(item)">{{ item.name }}</button>
-          <div v-if="!documents.items.length" class="documents-empty">暂无文档</div>
+          <div v-if="!documents.items.length" class="documents-empty">
+            {{ documents.listLoading ? '正在加载…' : '暂无文档' }}
+          </div>
         </nav>
         <main class="documents-reader" aria-live="polite">
-          <div v-if="documents.error" class="documents-status documents-error" role="alert">
+          <div v-if="documents.listError" class="documents-status documents-error" role="alert">
+            {{ documents.listError }}
+          </div>
+          <div v-else-if="documents.error" class="documents-status documents-error" role="alert">
             {{ documents.error }}
           </div>
+          <div v-else-if="documents.loading || documents.listLoading" class="documents-status">正在加载文档…</div>
           <div v-else-if="documents.selectedPath" class="documents-markdown" v-html="documents.renderedContent"></div>
           <div v-else class="documents-status">请从左侧选择文档。</div>
         </main>

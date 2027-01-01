@@ -186,3 +186,4 @@
 2. `edit:safe/caution/unsafe/save-danger` 主要沿用并细化原 `riskLevel`；`derived`、`unknown` 是语义优先的例外，因此可能出现“原 riskLevel 为 high，但标签是 derived/unknown”的情况，这是为了提醒别白改。
 3. 标签取值必须来自本手册的受控词表；不用 `goal:`（统一用 `purpose:`），不再新增 `edit:action`。
 4. 改完后至少校验：两份 JSON 可解析、每个变量非空标签、每个变量恰有一个 `edit:` 和一个 `scope:`、所有命名空间取值都在词表中；再运行 `npm run build`。
+5. 面向玩家的简化版在 `src/assets/documents/search-guide.md`，文档列表为同目录的 `list.json`。应用运行时直接从 GitHub `main` 分支读取列表和正文，推送文档后无需重新构建或部署；新增公开文档时记得同时把条目加入 `list.json`。

@@ -3,7 +3,6 @@ import { createApp } from 'vue'
 
 import App from '../App.vue'
 import { info, errorDialog, resPaths } from './context.js'
-import documentList from '../assets/documents/list.json'
 
 import '../css/styles-global.css';
 import '../css/styles-message.css';
@@ -24,7 +23,7 @@ async function init() {
     ...await fetch(resPaths.collection).then(resp => resp.json())
   });
 
-  createApp(App, { documentList }).mount('#app');
+  createApp(App).mount('#app');
 
   document.querySelector('#app').style.display = 'flex'
 }

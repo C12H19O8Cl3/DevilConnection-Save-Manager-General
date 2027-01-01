@@ -4,6 +4,10 @@
     "path": "usage.md"
   },
   {
+    "name": "变量搜索指南",
+    "path": "search-guide.md"
+  },
+  {
     "name": "存档机制说明",
     "path": "save-mechanism.md"
   },
