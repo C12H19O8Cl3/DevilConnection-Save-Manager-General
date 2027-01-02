@@ -184,6 +184,7 @@
 
 /* 百分比文字放在进度层之外，避免被 mask 挖掉 */
 .ring-center {
+  font-family: LXGWWenKaiMono-Medium-Modified;
   position: absolute;
   inset: 0;
   display: grid;
