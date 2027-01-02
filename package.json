@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:singleFile": "vite build --mode singlefile",
     "preview": "vite preview"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "dependencies": {
     "jquery": "^4.1.0",

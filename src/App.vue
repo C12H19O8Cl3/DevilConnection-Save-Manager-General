@@ -305,77 +305,211 @@ export default App;
 
       <!-- 主页面 -->
       <div id="home-container" class="main-content" v-else-if="stat.currentPage === 'home'" key="home">
-        <div>
-          <div class="home-panel" id="home-panel-collection-list">
-            <h3>收集项</h3>
-            <ul class="home-collection-list">
-              <li v-for="item in collectionList" :key="item.key">
-                <button class="home-collection-item" :class="{ 'is-complete': isCollectionComplete(item) }"
-                  type="button" @click="openCollectionItem(item)">
-                  <span class="home-collection-swatch" :style="{ background: item.color }"></span>
-                  <span class="home-collection-label">{{ item.label }}</span>
-                  <span class="home-collection-count monospc">
-                    {{ isCollectionComplete(item) ? '已集满' : `${item.current}/${item.max}` }}
-                  </span>
-                </button>
-              </li>
-            </ul>
-          </div>
-          <div class="home-panel" id="home-panel-head">
-            <h2 id="home-hello-name">Hello, {{ playerName }}</h2>
-            <h4 id="home-neo-comment">{{ neoComment }}</h4>
-          </div>
-          <div class="home-panel" id="home-panel-sticker">
-            <div id="home-progress-ring" class="ring-wrap">
-              <template v-for="seg in collectionProgress" :key="seg.key">
-                <div class="ring-slot" :style="{ '--ring-index': seg.index, '--ring-color': seg.color }"></div>
-                <div class="ring-seg"
-                  :style="{ '--ring-index': seg.index, '--progress': seg.percent, '--ring-color': seg.color }"></div>
-              </template>
-              <div class="ring-center" id="home-progress-text">{{ collectionTotalText }}</div>
-            </div>
-            <ul class="ring-legend">
-              <li v-for="seg in collectionProgress" :key="seg.key" class="ring-legend-item"
-                :title="seg.label + ' ' + seg.percent.toFixed(1) + '%'">
-                <span class="ring-legend-swatch" :style="{ background: seg.color }"></span>
-                <span class="ring-legend-label">{{ seg.label }}</span>
-                <span class="ring-legend-value monospc">{{ seg.current }}/{{ seg.max }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div id="photo-container">
-          <div v-if="!photos" class="var-description">未找到照片存档，请确认 ZIP 中包含 DevilConnection_photo_ids.sav。</div>
-          <template v-else>
-            <div id="photo-book">
-              <div id="photo-prev" v-if="stat.currentPhotoPage > 1" @click="stat.currentPhotoPage--">
-                <svg class="switch-page-icon">
-                  <use href="#icon-chevron-left"></use>
-                </svg>
+        <!--nav class="home-section-nav" aria-label="主页分区">
+          <a href="#home-info">信息</a>
+          <a href="#home-progress">通关</a>
+          <a href="#home-collection">收藏</a>
+        </nav-->
+
+        <section id="home-info" class="home-section">
+          <header class="home-section-heading">
+            <div><!--span class="home-section-index">01 / PLAYER</span--><h2>信息</h2></div>
+          </header>
+          <div class="home-info-grid">
+            <article class="home-panel home-profile-card">
+              <!--span class="home-card-kicker">SUMMONER PROFILE</span-->
+              <h3 id="home-hello-name">{{ playerName }}</h3>
+              <div class="home-profile-details">
+                <div v-if="activeSubtitle">
+                  <span>当前周目</span>
+                  <strong v-html="activeSubtitle"></strong>
+                </div>
+                <div><span>性别</span><strong>{{ playerGender }}</strong></div>
+                <div><span>最近存档</span><strong>{{ activeSaveDate || '暂无存档记录' }}</strong></div>
               </div>
-              <div id="photo-book-page" class="main-content">
-                <div v-for="(photo, index) in photoSlots" :key="stat.currentPhotoPage + '-' + index"
-                  class="sav-panel photo-panel" :class="{ 'photo-panel-empty': !photo }"
-                  @click="photo && openPhotoPreview(photo)">
-                  <img class="sav-img" :src="photo ? (photo.thumb || emptyImg) : emptyImg">
-                  <div class="sav-main">
-                    <div class="sav-date" v-if="photo">{{ photo.date }}</div>
-                    <div class="sav-day" v-else>NO PHOTO</div>
+            </article>
+            <article class="home-panel home-neo-card">
+              <p id="home-neo-comment">{{ neoComment || '……' }}</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="home-progress" class="home-section">
+          <header class="home-section-heading">
+            <div><!--span class="home-section-index">02 / THIS RUN</span--><h2>通关</h2></div>
+          </header>
+          <div class="home-run-grid">
+            <article v-for="progress in [runEndingProgress, runCharacterProgress]" :key="progress.key"
+              class="home-panel home-run-card">
+              <div class="home-run-card-heading">
+                <div><!--span class="home-card-kicker">{{ progress.kicker }}</span--><h3>{{ progress.title }}</h3></div>
+                <strong class="home-run-count monospc">{{ progress.current }}<small> / {{ progress.max }}</small></strong>
+              </div>
+              <div class="home-progress-track" role="progressbar" :aria-label="progress.title"
+                :aria-valuenow="progress.current" :aria-valuemin="0" :aria-valuemax="progress.max">
+                <span :style="{ width: `${progress.percent}%` }"></span>
+              </div>
+              <p class="home-run-summary">
+                {{ progress.pending.length ? `还有 ${progress.pending.length} 项未完成` : '本轮已全部收集' }}
+              </p>
+              <details v-if="progress.pending.length" class="home-progress-details">
+                <summary>查看待完成项目与路线提示</summary>
+                <ul class="home-unlock-list">
+                  <li v-for="item in progress.pending" :key="item.name || item.id">
+                    <span class="home-unlock-title">
+                      <span class="home-unlock-id monospc">{{ item.id ? `END ${item.id}` : '角色' }}</span>
+                      {{ item.displayName || item.title || item.name }}
+                    </span>
+                    <small>{{ item.unlock || '暂无解锁说明' }}</small>
+                  </li>
+                </ul>
+              </details>
+              <details v-if="progress.completed.length" class="home-completed-details">
+                <summary>已完成 {{ progress.completed.length }} 项</summary>
+                <ul class="home-completed-list">
+                  <li v-for="item in progress.completed" :key="item.name || item.id">
+                    {{ item.displayName || item.title || item.name }}
+                  </li>
+                </ul>
+              </details>
+              <p v-if="!sf" class="home-data-hint">未找到全局系统变量存档。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="home-collection" class="home-section">
+          <header class="home-section-heading">
+            <div><!--span class="home-section-index">03 / COLLECTION</span--><h2>收藏</h2></div>
+            <!--span class="home-section-note">已解锁内容会自动标记</span-->
+          </header>
+
+          <div class="home-collection-overview">
+            <article class="home-panel">
+              <h3>进度总览</h3>
+              <div class="home-ring-card">
+              <div id="home-progress-ring" class="ring-wrap">
+                <template v-for="seg in collectionProgress" :key="seg.key">
+                  <div class="ring-slot" :style="{ '--ring-index': seg.index, '--ring-color': seg.color }"></div>
+                  <div class="ring-seg"
+                    :style="{ '--ring-index': seg.index, '--progress': seg.percent, '--ring-color': seg.color }"></div>
+                </template>
+                <div class="ring-center" id="home-progress-text">{{ collectionTotalText }}</div>
+              </div>
+              <ul class="ring-legend">
+                <li v-for="item in collectionList" :key="item.key" class="ring-legend-item">
+                  <span class="ring-legend-swatch" :style="{ background: item.color }"></span>
+                  <button class="home-collection-label" type="button" @click="openCollectionItem(item)">
+                    {{ item.label }}
+                  </button>
+                  <span class="ring-legend-value monospc">{{ item.current }}/{{ item.max }}</span>
+                </li>
+              </ul>
+              </div>
+            </article>
+
+            <article class="home-panel home-omake-card">
+              <div class="home-omake-content">
+                <!--span class="home-card-kicker">OMAKE THEATER</span-->
+                <h3>库皮哒呀小剧场</h3>
+                <!--div class="home-omake-progress">
+                  <span class="monospc">{{ omakeCollectedCount }} / {{ omakeItems.length }}</span>
+                  <div class="home-progress-track" role="progressbar" aria-label="小剧场收集进度"
+                    :aria-valuenow="omakeCollectedCount" aria-valuemin="0"
+                    :aria-valuemax="omakeItems.length">
+                    <span :style="{ width: `${omakeProgressPercent}%` }"></span>
+                  </div>
+                </div-->
+                <ol class="home-omake-grid" aria-label="小剧场编号">
+                  <li v-for="item in omakeItems" :key="item.id" class="home-omake-cell"
+                    :class="{ 'is-read': item.collected }"
+                    :aria-label="`OMAKE ${item.id}${item.collected ? '，已阅读' : ''}`">
+                    <span>{{ item.id }}</span>
+                  </li>
+                </ol>
+              </div>
+            </article>
+          </div>
+
+          <article class="home-panel home-global-endings-panel">
+            <div class="home-global-endings-heading">
+              <h3>收藏室结局</h3>
+              <span v-if="sf" class="monospc">{{ globalEndingCollectedCount }} / {{ globalEndingItems.length }}</span>
+            </div>
+            <p v-if="!sf" class="home-data-hint">未找到全局系统变量存档。</p>
+            <ul v-else class="home-global-ending-list" aria-label="收藏室结局收藏状态">
+              <li v-for="item in globalEndingItems" :key="item.id"
+                :class="{ 'is-collected': item.collected }"
+                :aria-label="`END ${item.id} ${item.title}${item.collected ? '，已收藏' : '，未收藏'}`"
+                :title="item.unlock || item.title">
+                <span class="home-global-ending-id monospc">END {{ item.id }}</span>
+                <span class="home-global-ending-title">{{ item.title }}</span>
+                <span class="home-global-ending-mark" aria-hidden="true">{{ item.collected ? '✓' : '' }}</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="home-panel home-ngscene-panel">
+            <div class="home-ngscene-heading">
+              <div><!--span class="home-card-kicker">SIDE STORIES</span--><h3>番外</h3></div>
+              <span class="monospc">{{ ngSceneCollectedCount }} / {{ ngSceneItems.length }}</span>
+            </div>
+            <div class="home-scene-rail">
+              <article v-for="item in ngSceneItems" :key="item.name" class="home-scene-card"
+                :class="{ 'is-collected': item.collected }">
+                <div class="home-scene-image">
+                  <img v-if="item.preview" :src="item.preview" :alt="item.title" loading="lazy">
+                  <span v-else class="home-scene-placeholder">SIDE STORY</span>
+                  <!--span class="home-scene-state">{{ item.collected ? '已观看' : '未解锁' }}</span-->
+                </div>
+                <div class="home-scene-copy">
+                  <h4>{{ item.title }}</h4>
+                  <p>{{ item.unlock || '暂无解锁说明' }}</p>
+                </div>
+              </article>
+            </div>
+          </article>
+          
+          <!--details class="home-photo-details">
+            <summary>照片记录</summary-->
+        </section>
+        <section>   
+          <header class="home-section-heading">
+            <div><h2>图册</h2></div>
+          </header> 
+            <div id="photo-container">
+              <div v-if="!photos" class="var-description">未找到照片存档，请确认 ZIP 中包含 DevilConnection_photo_ids.sav。</div>
+              <template v-else>
+                <div id="photo-book">
+                  <div id="photo-prev" v-if="stat.currentPhotoPage > 1" @click="stat.currentPhotoPage--">
+                    <svg class="switch-page-icon">
+                      <use href="#icon-chevron-left"></use>
+                    </svg>
+                  </div>
+                  <div id="photo-book-page" class="main-content">
+                    <div v-for="(photo, index) in photoSlots" :key="stat.currentPhotoPage + '-' + index"
+                      class="sav-panel photo-panel" :class="{ 'photo-panel-empty': !photo }"
+                      @click="photo && openPhotoPreview(photo)">
+                      <img class="sav-img" :src="photo ? (photo.thumb || emptyImg) : emptyImg">
+                      <div class="sav-main">
+                        <div class="sav-date" v-if="photo">{{ photo.date }}</div>
+                        <div class="sav-day" v-else>NO PHOTO</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="photo-next" v-if="stat.currentPhotoPage < maxPhotoPages" @click="stat.currentPhotoPage++">
+                    <svg class="switch-page-icon">
+                      <use href="#icon-chevron-right"></use>
+                    </svg>
                   </div>
                 </div>
-              </div>
-              <div id="photo-next" v-if="stat.currentPhotoPage < maxPhotoPages" @click="stat.currentPhotoPage++">
-                <svg class="switch-page-icon">
-                  <use href="#icon-chevron-right"></use>
-                </svg>
-              </div>
+                <div id="photo-page-switcher">
+                  <span class="monospc input-f">{{ stat.currentPhotoPage }}</span> / <span class="monospc input-f">{{
+                    maxPhotoPages }}</span>
+                </div>
+              </template>
             </div>
-            <div id="photo-page-switcher">
-              <span class="monospc input-f">{{ stat.currentPhotoPage }}</span> / <span class="monospc input-f">{{
-                maxPhotoPages }}</span>
-            </div>
-          </template>
-        </div>
+          <!--/details-->
+        </section>
       </div>
 
       <!-- SF变量页面 -->
@@ -457,7 +591,7 @@ export default App;
               <use href="#icon-chevron-right"></use>
             </svg>
           </div>
-        </div>
+        </div><br>
         <div id="page-switcher">
           <input class="monospc input-f" type="number" v-model="currentFPage"> / <span
             class="monospc input-f">{{ maxFPages }}</span>

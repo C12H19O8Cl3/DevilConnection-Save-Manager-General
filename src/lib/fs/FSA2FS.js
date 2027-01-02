@@ -139,17 +139,7 @@ function createStats(isFile, size, lastModified) {
   };
 }
 
-async function createFS(rootHandle) {
-  if (!rootHandle) {
-    if (typeof window.showDirectoryPicker !== 'function') {
-      throw new Error('The File System Access API is not available in this browser');
-    }
-    rootHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-  }
-  if (rootHandle.kind !== 'directory') {
-    throw new TypeError('A directory handle is required');
-  }
-
+function createFSOperations(rootHandle) {
   async function ensurePermission(mode, syscall, path) {
     if (typeof rootHandle.queryPermission !== 'function') return;
     let state;
@@ -503,26 +493,99 @@ async function createFS(rootHandle) {
   };
 
   fs.constants = constants;
-  fs.promises = fs;
   return fs;
 }
 
-async function start(rootHandle) {
-  const fs = await createFS(rootHandle);
-  window.fs = fs;
-  return fs;
+export default class FSA2FS {
+  constructor(rootHandle) {
+    if (!rootHandle || rootHandle.kind !== 'directory') {
+      throw new TypeError('A directory handle is required');
+    }
+
+    this.root = rootHandle;
+    this.constants = constants;
+    this.promises = this;
+    this._fs = createFSOperations(rootHandle);
+  }
+
+  static get isAvailable() {
+    return typeof window !== 'undefined' &&
+      typeof window.showDirectoryPicker === 'function';
+  }
+
+  static get constants() {
+    return constants;
+  }
+
+  static async create(rootHandle) {
+    if (!rootHandle) {
+      if (!FSA2FS.isAvailable) {
+        throw new Error('The File System Access API is not available in this browser');
+      }
+      rootHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+    }
+    return new FSA2FS(rootHandle);
+  }
+
+  static async start(rootHandle) {
+    const fs = await FSA2FS.create(rootHandle);
+    window.fs = fs;
+    return fs;
+  }
+
+  readFile(path, options) {
+    return this._fs.readFile(path, options);
+  }
+
+  writeFile(path, data, options) {
+    return this._fs.writeFile(path, data, options);
+  }
+
+  appendFile(path, data, options) {
+    return this._fs.appendFile(path, data, options);
+  }
+
+  readdir(path, options) {
+    return this._fs.readdir(path, options);
+  }
+
+  mkdir(path, options) {
+    return this._fs.mkdir(path, options);
+  }
+
+  stat(path) {
+    return this._fs.stat(path);
+  }
+
+  lstat(path) {
+    return this._fs.lstat(path);
+  }
+
+  access(path, mode) {
+    return this._fs.access(path, mode);
+  }
+
+  unlink(path) {
+    return this._fs.unlink(path);
+  }
+
+  rmdir(path, options) {
+    return this._fs.rmdir(path, options);
+  }
+
+  rm(path, options) {
+    return this._fs.rm(path, options);
+  }
+
+  copyFile(source, destination, mode) {
+    return this._fs.copyFile(source, destination, mode);
+  }
+
+  rename(oldPath, newPath) {
+    return this._fs.rename(oldPath, newPath);
+  }
+
+  realpath(path) {
+    return this._fs.realpath(path);
+  }
 }
-
-const hasFileSystemAccess = typeof window !== 'undefined' &&
-  typeof window.showDirectoryPicker === 'function';
-
-const api = hasFileSystemAccess
-  ? Object.freeze({
-    create: createFS,
-    createFS: createFS,
-    start: start,
-    constants: constants
-  })
-  : null;
-
-export default api;

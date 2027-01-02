@@ -2,9 +2,11 @@ import MarkdownIt from 'markdown-it';
 import * as Vue from 'vue';
 import $ from 'jquery';
 
-import api from '../lib/fs/FSA2FS';
+import FSA2FS from '../lib/fs/FSA2FS';
 
-window.FSA2FS = api;
+window.FSA2FS = FSA2FS.isAvailable ? FSA2FS : null;
+
+export { FSA2FS };
 
 export const Markdown = new MarkdownIt({
   html: true,
@@ -47,8 +49,24 @@ export const resPaths = {
   sf: new URL('../assets/variable-data/sf.json', import.meta.url).href,
   f: new URL('../assets/variable-data/f.json', import.meta.url).href,
   collection: new URL('../assets/variable-data/collections.json', import.meta.url).href,
-  killCover: new URL('../assets/images/kill.png', import.meta.url).href,
+  killCover: new URL('../assets/images/kill.webp', import.meta.url).href,
   noSaveCover: new URL('../assets/images/no-save.png', import.meta.url).href
+};
+
+export const collectionPreviewPaths = {
+  amo: new URL('../assets/images/home-collections/amo.webp', import.meta.url).href,
+  BBB: new URL('../assets/images/home-collections/BBB.webp', import.meta.url).href,
+  debi: new URL('../assets/images/home-collections/debi.webp', import.meta.url).href,
+  DR: new URL('../assets/images/home-collections/DR.webp', import.meta.url).href,
+  extra: new URL('../assets/images/home-collections/extra.webp', import.meta.url).href,
+  geki: new URL('../assets/images/home-collections/geki.webp', import.meta.url).href,
+  hade: new URL('../assets/images/home-collections/hade.webp', import.meta.url).href,
+  koumori: new URL('../assets/images/home-collections/koumori.webp', import.meta.url).href,
+  mane: new URL('../assets/images/home-collections/mane.webp', import.meta.url).href,
+  naza: new URL('../assets/images/home-collections/naza.webp', import.meta.url).href,
+  neodebi: new URL('../assets/images/home-collections/neodebi.webp', import.meta.url).href,
+  yume_debi: new URL('../assets/images/home-collections/yume_debi.webp', import.meta.url).href,
+  yume_kupya: new URL('../assets/images/home-collections/yume_kupya.webp', import.meta.url).href
 };
 
 export const CATEGORY_CN = {
@@ -97,7 +115,7 @@ export const PHOTO_PAGE_SIZE = 12;
 
 export const stat = Vue.reactive({
   fileLoaded: false,
-  fsAvailable: Boolean(window.FSA2FS),
+  fsAvailable: FSA2FS.isAvailable,
   searchContent: '',
   currentPage: null,
   currentFNo: 1,

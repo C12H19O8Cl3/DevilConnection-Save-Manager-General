@@ -1,7 +1,9 @@
 node_modules
 temp-gamefile
+preview
 
 dist
+dist-singlefile
 dist-ssr
 
 .env

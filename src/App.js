@@ -3,8 +3,10 @@ import {
   Markdown,
   LOOP_SUBTITLE,
   COLLECTION_METRICS,
+  FSA2FS,
   PAGE_ORDER,
   PHOTO_PAGE_SIZE,
+  collectionPreviewPaths,
   resPaths,
   stat,
   info,
@@ -48,6 +50,15 @@ function escapeHtml(value) {
     '"': '&quot;',
     "'": '&#39;',
   })[char]);
+}
+
+function collectionHasItem(values, item) {
+  if (!Array.isArray(values)) return false;
+  const identities = [item.id, item.name, item.displayName];
+  if (item.id !== undefined) identities.push(`END${item.id}`);
+  return values.some(value =>
+    identities.some(identity => identity !== undefined && String(value) === String(identity))
+  );
 }
 
 export default {
@@ -305,11 +316,110 @@ export default {
     currentSaveNo() {
       return this.sf?.currentSaveNo;
     },
+    activeSave() {
+      const saves = this.fSaveObjects ?? [];
+      const saveNo = this.currentSaveNo;
+      const index = saveNo === null || saveNo === undefined || saveNo === ''
+        ? -1
+        : Number(saveNo);
+      const current = Number.isInteger(index) && index >= 0 ? saves[index] : null;
+      if (current?.current_order_index !== 0 && current?.stat?.f) return current;
+
+      return [...saves]
+        .filter(save => save && save.current_order_index !== 0 && save.stat?.f)
+        .sort((a, b) => String(b.save_date ?? '').localeCompare(String(a.save_date ?? '')))[0] ?? null;
+    },
+    activeSaveF() {
+      return this.activeSave?.stat?.f;
+    },
     playerName() {
-      return this.getFObject(this.currentSaveNo)?.name;
+      return this.activeSaveF?.name || '未知玩家';
+    },
+    activeSaveDate() {
+      return this.activeSave?.save_date ?? '';
+    },
+    activeSubtitle() {
+      return LOOP_SUBTITLE[this.activeSaveF?.subtitleText] ?? '';
+    },
+    playerGender() {
+      const gender = Number(this.activeSaveF?.seibetu);
+      if (gender === 1) return '雄性';
+      if (gender === 2) return '雌性';
+      return '未记录';
     },
     neoComment() {
       return this.stat.savObjects['NEO.sav'];
+    },
+    runEndingItems() {
+      return (this.info.collectedEndings ?? []).map(item => ({
+        ...item,
+        collected: collectionHasItem(this.sf?.endings, item)
+      }));
+    },
+    globalEndingItems() {
+      return (this.info.collectedEndings ?? []).map(item => ({
+        ...item,
+        collected: collectionHasItem(this.sf?.collectedEndings, item)
+      }));
+    },
+    globalEndingCollectedCount() {
+      return this.globalEndingItems.filter(item => item.collected).length;
+    },
+    runCharacterItems() {
+      return (this.info.collectedCharacters ?? []).map(item => ({
+        ...item,
+        collected: collectionHasItem(this.sf?.characters, item)
+      }));
+    },
+    runEndingProgress() {
+      const completed = this.runEndingItems.filter(item => item.collected);
+      const pending = this.runEndingItems.filter(item => !item.collected);
+      return {
+        key: 'endings',
+        kicker: 'ENDING ARCHIVE',
+        title: '本轮结局',
+        current: completed.length,
+        max: this.runEndingItems.length,
+        percent: this.runEndingItems.length ? completed.length / this.runEndingItems.length * 100 : 0,
+        completed,
+        pending
+      };
+    },
+    runCharacterProgress() {
+      const completed = this.runCharacterItems.filter(item => item.collected);
+      const pending = this.runCharacterItems.filter(item => !item.collected);
+      return {
+        key: 'characters',
+        kicker: 'CHARACTER ARCHIVE',
+        title: '本轮角色',
+        current: completed.length,
+        max: this.runCharacterItems.length,
+        percent: this.runCharacterItems.length ? completed.length / this.runCharacterItems.length * 100 : 0,
+        completed,
+        pending
+      };
+    },
+    omakeItems() {
+      return (this.info.omakes ?? []).map(item => ({
+        ...item,
+        collected: collectionHasItem(this.sf?.omakes, item)
+      }));
+    },
+    omakeCollectedCount() {
+      return this.omakeItems.filter(item => item.collected).length;
+    },
+    omakeProgressPercent() {
+      return this.omakeItems.length ? this.omakeCollectedCount / this.omakeItems.length * 100 : 0;
+    },
+    ngSceneItems() {
+      return (this.info.ngScene ?? []).map(item => ({
+        ...item,
+        collected: collectionHasItem(this.sf?.ngScene, item),
+        preview: collectionPreviewPaths[item.name] ?? ''
+      }));
+    },
+    ngSceneCollectedCount() {
+      return this.ngSceneItems.filter(item => item.collected).length;
     },
     collectionProgress() {
       const sf = this.sf;
@@ -803,10 +913,7 @@ export default {
     },
     isCollectionItemCollected(item) {
       const collected = this.sf?.[this.collectionDetails.key];
-      const itemId = item.id ?? item.name;
-      return Array.isArray(collected) &&
-        itemId !== undefined &&
-        collected.some(value => String(value) === String(itemId));
+      return collectionHasItem(collected, item);
     },
     openCollectionItem(item) {
       /*if (this.isCollectionComplete(item)) {
@@ -1013,7 +1120,7 @@ export default {
     },
     async loadFolder() {
       window.ROOT_DIR = '.';
-      const fs = await FSA2FS.createFS().catch(() => false);
+      const fs = await FSA2FS.create().catch(() => false);
       if (!fs) {
         this.showMessage('获取文件权限失败。', 'fail');
         this.showMessage('是否切换到了其他窗口？', 'info');

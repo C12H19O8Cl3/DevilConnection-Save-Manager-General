@@ -4,9 +4,11 @@
 
 ## 使用
 
-在加载 `FSA2FS.js` 后，可由模块弹出目录选择器，也可传入已经授权的目录句柄：
+`FSA2FS` 是默认导出的类。可由类弹出目录选择器，也可传入已经授权的目录句柄来创建实例：
 
 ```js
+import FSA2FS from './FSA2FS.js';
+
 const fs = await FSA2FS.create();
 // 或：const fs = await FSA2FS.create(directoryHandle);
 
@@ -15,7 +17,7 @@ await fs.writeFile('notes/today.txt', 'hello');
 const text = await fs.readFile('notes/today.txt', 'utf8');
 ```
 
-`FSA2FS.start()` 与现有页面的 `start()` 入口兼容：选择目录并将实例保存到 `window.fs`。实例方法也可通过 `fs.promises` 访问。
+也可以在已有目录句柄上直接构造实例：`const fs = new FSA2FS(directoryHandle)`。`FSA2FS.isAvailable` 表示当前环境是否支持目录选择器；`FSA2FS.constants` 提供兼容常量。`FSA2FS.start()` 会弹出目录选择器并将实例保存到 `window.fs`。实例方法也可通过 `fs.promises` 访问。
 
 ## 支持的接口
 
@@ -34,4 +36,4 @@ const text = await fs.readFile('notes/today.txt', 'utf8');
 
 该封装不是 Node `fs` 的完整替代品：不提供同步或回调 API、`open`/FileHandle、读写流、watch、符号链接/硬链接或真实文件权限/所有者控制。`lstat` 与 `stat` 等价；执行权限检查（`X_OK`）会返回 `ENOTSUP`。移动/重命名依赖浏览器对 `FileSystemHandle.move()` 的支持，不支持时返回 `ENOTSUP`。
 
-浏览器授权和用户手势要求仍然适用；不支持 FSA 的浏览器或非安全上下文无法使用目录选择器，此时模块的默认导出为 `null`。`wx` 与 `COPYFILE_EXCL` 会先检查目标是否存在，但浏览器 API 无法保证该检查与后续写入是原子操作。
+浏览器授权和用户手势要求仍然适用；不支持 FSA 的浏览器或非安全上下文无法使用目录选择器，此时 `FSA2FS.isAvailable` 为 `false`，调用 `create()` 会报错。单文件构建不会额外提供浏览器未支持的文件系统 API。`wx` 与 `COPYFILE_EXCL` 会先检查目标是否存在，但浏览器 API 无法保证该检查与后续写入是原子操作。
