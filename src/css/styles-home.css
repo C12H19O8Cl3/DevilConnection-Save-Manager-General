@@ -226,6 +226,7 @@
 }
 
 .ring-legend-value {
+  font-family: LXGWWenKaiMono-Medium-Modified;
   margin-left: auto;
   color: var(--darkerFont, rgba(0, 0, 0, 0.7));
   font-size: 12px;
